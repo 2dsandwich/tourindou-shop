@@ -1,0 +1,42 @@
+# For the KAGOYA server. The build puts this into dist/ as .htaccess (SITE only)
+ErrorDocument 404 /404.html
+Options -Indexes
+AddDefaultCharset utf-8
+AddType image/avif .avif
+AddType font/woff2 .woff2
+
+RewriteEngine On
+# One address: https://www. Never touches the certificate's own check
+RewriteCond %{REQUEST_URI} !^/(\.well-known/|404\.html)
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://www.tourindou100.jp%{REQUEST_URI} [R=301,L]
+RewriteCond %{REQUEST_URI} !^/(\.well-known/|404\.html)
+RewriteCond %{HTTP_HOST} ^tourindou100\.jp$ [NC]
+RewriteRule ^ https://www.tourindou100.jp%{REQUEST_URI} [R=301,L]
+
+# Addresses of the site before
+RewriteCond %{QUERY_STRING} ^s=([^&]*)
+RewriteRule ^$ https://www.tourindou100.jp/search/?q=%1 [R=301,NE,L]
+RewriteRule ^category/その他/?$ https://www.tourindou100.jp/category/other/ [R=301,L]
+RewriteRule ^category/(未分類|spring|summer)/?$ https://www.tourindou100.jp/wagashi/ [R=301,L]
+RewriteRule ^custom/category/ https://www.tourindou100.jp/custom/ [R=301,L]
+RewriteRule ^author/ https://www.tourindou100.jp/ [R=301,L]
+RewriteCond %{REQUEST_URI} !^/en/
+RewriteRule ^[^/]+/shoplist/?$ https://www.tourindou100.jp/shoplist/ [R=301,L]
+RewriteRule price0620\.pdf$ https://www.tourindou100.jp/price-list_y/ [R=301,L]
+RewriteRule ^wp-sitemap[^/]*\.xml$ https://www.tourindou100.jp/sitemap.xml [R=301,L]
+
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options nosniff
+Header set Referrer-Policy strict-origin-when-cross-origin
+Header set X-Frame-Options SAMEORIGIN
+# Pages are asked for again each time; photos, fonts and scripts change their address when they change
+Header set Cache-Control "no-cache"
+<FilesMatch "\.(avif|woff2|css|js)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+</IfModule>
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript image/svg+xml application/xml
+</IfModule>

@@ -51,7 +51,7 @@ export function recruit({ jobs, L, say, dl, img }) {
     [cover.h, w('労災保険、昇給、有給休暇など', 'Accident insurance, raises, paid leave'), half(cover, 2)],
     [trial.h, w('3か月', '3 months'), all(trial)],
   ].map((r, i) => row(...r, !i)).join('\n')}</div>`)}
-${section('business', `<p>${say(made.b[0].p)}</p><div class="two pair">${[[making, '2023_09_★こだわり③.jpg'], [selling, '2023_09_★こだわり④.jpg']].map(([g, f]) => `<div>${img(f, '', '(min-width:700px) 500px, 100vw')}<h3>${g.h}</h3>${all(g)}</div>`).join('')}</div>`)}
+${section('business', `<p>${say(made.b[0].p)}</p><div class="two pair">${[[making, '2023_09_★こだわり③.jpg'], [selling, '2023_09_★こだわり④.jpg']].map(([g, f]) => `<div>${img(f, '', '(min-width:700px) 500px, 90vw')}<h3>${g.h}</h3>${all(g)}</div>`).join('')}</div>`)}
 ${section('work', `<div class="two pair">${[[0, 2], [1, 3]].map((c) => `<div class="terms">${c.map((i) => row(roles[i].h, '', all(roles[i]))).join('')}</div>`).join('')}</div>`)}
 ${section('about', `<div class="two"><div><h3>${about.h}</h3>${about.b.slice(0, -2).map(block).join('')}</div><div>${block(lead)}<ol class="vows">${list.list.map((x) => `<li>${say(x)}</li>`).join('')}</ol></div></div>`)}
 ${section('interview', `<p>${say(who.p)}</p><dl class="talks">${talks.map((r) => figure(r.map(say))).join('')}</dl>`)}

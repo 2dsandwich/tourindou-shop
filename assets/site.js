@@ -31,17 +31,19 @@
   };
   if (list) { pick(); addEventListener('hashchange', () => smoothly(() => pick(true))); }
 
+  const place = (hash) => { try { return d.getElementById(decodeURIComponent(hash.slice(1))); } catch { return null; } };
   // Page fade-in: <main> stays hidden (.loading, set in <head>) until the fonts and every photo in view (or not lazy)
-  // have loaded. The <head> script shows it after 8 s in any case. A prerendered page waits until it is shown.
+  // have loaded. The <head> script shows it after 4 s in any case. A prerendered page waits until it is shown.
   const shown = (fn) => (d.prerendering ? d.addEventListener('prerenderingchange', fn, { once: true }) : fn());
   const inView = (i) => { if (i.closest('.hero li:not(.on)')) return false; const b = i.getBoundingClientRect(); return b.top < innerHeight && b.bottom > 0; };
-  if (location.hash) d.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();   // go there first, so the photos in view are the right ones
+  if (location.hash) place(location.hash)?.scrollIntoView();   // go there first, so the photos in view are the right ones
   const photos = $$('.main img').filter((i) => i.loading !== 'lazy' || inView(i));
   photos.forEach((i) => { i.loading = 'eager'; });       // a lazy one scrolled out of view would never finish
   // offsetWidth makes the browser ask for the fonts. Each font is asked in turn: in Safari fonts.ready may never come
   const fonts = (async () => { do { d.body.offsetWidth; await new Promise((r) => setTimeout(r, 40)); } while ([...d.fonts].some((f) => f.status === 'loading')); })();
   Promise.all([fonts, ...photos.map((i) => i.decode().catch(() => {}))]).then(() => shown(() => requestAnimationFrame(() => root.classList.remove('loading'))))
-    .then(() => $$('[data-in] img, .hero img, .rail img').forEach((i) => { i.loading = 'eager'; }));   // so a tab never shows an empty photo
+    .then(() => $$('[data-in] img, .hero img').forEach((i) => { i.loading = 'eager'; }));   // so a tab never shows an empty photo
+  addEventListener('scroll', () => $$('.rail img').forEach((i) => { i.loading = 'eager'; }), { once: true, passive: true });
 
   // The header's labels shrink from their own width, so they start moving when the header does
   fonts.then(() => $$('.util a:not(.find) span').forEach((s) => { if (s.scrollWidth) s.style.setProperty('--w', `${s.scrollWidth}px`); }));
@@ -54,7 +56,7 @@
     if (list && a.dataset.cat) { e.preventDefault(); location.hash = a.dataset.cat; return; }
     if (a.href === location.href.split('#')[0]) { e.preventDefault(); shut(); scrollTo({ top: 0, behavior: motion.matches ? 'smooth' : 'auto' }); return; }   // already on this page
     if (!motion.matches) return;
-    const spot = a.hash && a.pathname === location.pathname && !d.body.matches('.bare') && !a.matches('.skip') && d.getElementById(decodeURIComponent(a.hash.slice(1)));
+    const spot = a.hash && a.pathname === location.pathname && !d.body.matches('.bare') && !a.matches('.skip') && place(a.hash);
     if (spot) { e.preventDefault(); history.pushState(null, '', a.hash); spot.scrollIntoView({ behavior: 'smooth' }); spot.tabIndex = -1; spot.focus({ preventScroll: true }); return; }
     if (!/^(https?|file):$/.test(a.protocol) || a.origin !== location.origin || (a.hash && a.pathname === location.pathname)) return;
     e.preventDefault();
@@ -117,7 +119,7 @@
       const i = (at + 1) % slides.length;
       await slides[i].querySelector('img').decode().catch(() => {});
       if (on && !d.hidden && scrollY < innerHeight) show(i);
-      if (on) timer = setTimeout(next, 7000);
+      clearTimeout(timer); if (on) timer = setTimeout(next, 7000);
     };
     const play = (v) => { on = v; clearTimeout(timer); if (v) timer = setTimeout(next, 7000); pause.classList.toggle('off', !v); pause.setAttribute('aria-label', words[+!v]); };
     dots.forEach((b, i) => b.addEventListener('click', () => { play(false); if (i !== at) smoothly(() => show(i, true)); }));
@@ -128,7 +130,7 @@
   // The sliding row: arrows go one screenful of cards
   $$('.rail').forEach((r) => {
     const ul = r.querySelector('ul'), arrows = [...r.querySelectorAll('.arrow')];
-    const ends = () => { arrows[0].disabled = ul.scrollLeft < 4; arrows[1].disabled = ul.scrollLeft > ul.scrollWidth - ul.clientWidth - 4; };
+    const ends = () => [ul.scrollLeft < 4, ul.scrollLeft > ul.scrollWidth - ul.clientWidth - 4].forEach((end, i) => { if (end && d.activeElement === arrows[i]) arrows[1 - i].focus(); arrows[i].disabled = end; });
     arrows.forEach((b) => b.addEventListener('click', () => { const w = ul.children[1].offsetLeft - ul.children[0].offsetLeft; ul.scrollBy({ left: b.dataset.go * w * 4 }); }));
     ul.addEventListener('scroll', ends, { passive: true });
   });

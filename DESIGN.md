@@ -5,7 +5,7 @@ Measured at 1440×900 on 27 December 2026 (type, columns, header, hero, grid, fr
 | decision | here | evidence |
 | --- | --- | --- |
 | Content width | 1160px, one gutter | とらや 1100, 鍵善 1090, 鈴懸 1140 |
-| Page name | inner pages: hangs at the left of everything and stays while the page moves, vertical in Japanese in the noren's own lettering (Aoyagi Reisho, 48px, the two longest 40px), level PT Serif in English. Below 1024px on top. Item pages keep their own layout | たねや; the lettering is the noren's |
+| Page name | inner pages: hangs at the left of everything and stays while the page moves, vertical in Japanese (32px), level PT Serif in English. Below 1024px on top. Item pages keep their own layout | たねや |
 | Section title | 28px mincho, left, horizontal | とらや 32, 一保堂 26-30, 叶匠壽庵 30, たねや 27 |
 | Body | 16px mincho, line-height 2 (1.7 in English) | 一保堂 16/2.0, 亀屋良長 16/2.0 |
 | Header | crest (72px) and 16px mincho nav at the left, signs at the right, 96px, clear over the opening photo. Scrolled: white, 72px, crest 56px, signs only | とらや: 96px clear over the photo, white and low once scrolled |
@@ -18,18 +18,17 @@ Measured at 1440×900 on 27 December 2026 (type, columns, header, hero, grid, fr
 | Section gap | 144px (88px on phones) | たねや 148-240, とらや 100, 塩瀬 100 |
 | Menu under 桃林堂の和菓子 | full-width white panel: every category with its sweets, and price list, ordering, tea rooms | とらや 取扱商品 / 商品に関する情報 |
 | Sliding row | all sweets, four and the edge of the fifth, thin arrows | とらや, たねや, 亀屋良長 |
-| Breadcrumb; round button back to the top | item pages only; after one screenful | とらや |
+| Round button back to the top | after one screenful; no breadcrumb anywhere | とらや |
 | Questions | closed list, + opens one | とらや, 一保堂 |
 | Cart | goods left, grey sum right; adding keeps you on the page and shows a bar under the header | とらや |
 | Order | three steps, header with the crest only, a review page that says the order is not placed yet | たねや (seven steps), 鶴屋吉信 |
-| のし | per item: occasion, then the inscriptions and cord that go with it, name, inside or outside | 鶴屋吉信 |
 | Buttons | 1px outline, square | 塩瀬 オンラインショップへ, たねや |
 
 Colours: 白 #FFFFFF for every ground, #EFEFED for the footer and the order sum, 墨 #1D1B1A, 鼠 #66625F, 餡 #682A2B (the current shop site's own colour: current category, cart buttons, links on hover, focus), 罫 #D9D7D3. The noren alone is 藍 #322F62, like the real one.
-Type: PT Serif (Latin, numerals) + Shippori Mincho, weight 400 everywhere, no second typeface but the brush titles and the noren. Their katakana is a heavier, larger cut of the same lettering (made in `scripts/fonts.py`). The files in `assets/fonts` hold only the characters the site uses: after new text run build, `uv run --no-project --with fonttools --with brotli python scripts/fonts.py`, build. What visitors type is shown in the system mincho (`--field`). Sizes 14 (nothing smaller: many buyers are older), 15, 16, 18, 20, 24, 28, 32, 44.
+Type: PT Serif (Latin, numerals) + Shippori Mincho, weight 400 everywhere, no second typeface but the noren's. The files in `assets/fonts` hold only the characters the site uses: after new text run build, `python3 scripts/fonts.py`, build. What visitors type is shown in the system mincho (`--field`). Sizes 14 (nothing smaller: many buyers are older), 15, 16, 18, 20, 24, 28, 32, 44.
 Corners: square everywhere. Grid gap 32px (12px phone).
 Photos: styled shots at 7:5 (their native ratio). White-backdrop shots sit on white with multiply. Packshots only in the product rows, whole, never enlarged. Two red backdrops never touch in a grid.
-Motion (all off under reduced motion): one timing, .3 s (`--t`), for every change of state. Header, panel, text, crest and line move as one sheet: Safari adds up nested colour transitions, so only one element in each chain has one. Page fade waits for fonts and the photos in view (8 s at most). Card photo grows 4% over .6 s on hover; photos further down fade in over 1 s the first time. Category change, cart and checkout steps cross-fade (`window.smoothly`), folds open by height. Text never moves by itself.
+Motion (all off under reduced motion): one timing, .3 s (`--t`), for every change of state. Header, panel, text, crest and line move as one sheet: Safari adds up nested colour transitions, so only one element in each chain has one. Page fade waits for fonts and the photos in view (4 s at most). Card photo grows 4% over .6 s on hover; photos further down fade in over 1 s the first time. Category change, cart and checkout steps cross-fade (`window.smoothly`), folds open by height. Text never moves by itself.
 Copy: Japanese is the live site's. `content/tone.json` holds the sentences put in a quieter tone (no exclamation marks, figures and links unchanged); everything else is word for word. content/source holds the original; `python3 scripts/check.py` compares it, and checks that prices stay with their option, facts with their shop, English figures with the Japanese, and every link.
 
 ## Behaviour (added 27 Dec 2026)
@@ -57,12 +56,11 @@ One light, the render's: left, above and in front, a wide window and some sky. s
 Below 600 one column (cards 2), 600 to 1023 cards 3 and forms 2 columns, from 1024 the frame with the hanging page name and the sum at the side. A window lower than 600px (phone on its side) lets go of everything that sticks. The labels at the header's right show from 1280px. 商品一覧 repeats a sweet under each of its kinds; the other lists show it once, what is out of season last, and お菓子の詰合せ gives the price of the smallest set.
 
 ## Online shop
-Pages: `scripts/shop.mjs`. Behaviour: `assets/shop.js`. What can be ordered: `dist/catalog.js`, made from content.json (prices) and codes.json (the shop's order codes).
-- To connect real services, replace the functions in `services` at the top of shop.js: order, payment, order lookup, sign-in, registration, password mail, enquiry, address from postcode. The server must work out the prices itself from the codes and quantities.
-- `placeOrder` gets the same `id` when an order is sent again, and `replaces` when it takes the place of an unpaid one, so a refused card never makes two orders.
-- Until then orders, account and cart stay in the visitor's own browser. Passwords are never kept.
-- Delivery fees, cash on delivery fee, payment and exchange rules are the shop's own (特定商取引法に基づく表記). Cash on delivery only when the buyer receives the goods.
-- Dates: from 7 to 45 days ahead, never 1 to 3 January, only inside the season of every item (`season` in site.json). The 7 and 45 days, the のし list and the times of day are proposals to confirm.
-- Words that shop.js puts on a page stand in `#say` in shop.mjs, so that they get the site's line breaks and font.
-- Out of season (`data-season`, decided on the visitor's day): the card says 販売期間外 and goes to the end of its group, the home page leaves it out, the item page has no way to buy.
-- オンラインショップ in the header opens `/hto_online/`: what can be ordered, at its online price, then how to order. 求人案内 is in the phone menu and the footer.
+It does what the site before did: a set, a quantity, the cart. The old site had no accounts and no のし form, so there are none here.
+- Real address (`SITE`): the item pages send the shop's own order codes to the shop's present cart, as the old pages did. `check.py` compares every form with `content/source`. `assets/shop.js` only marks what is out of season, tidies the quantity and stops a double click from ordering twice.
+- Sample (`assets/order.js`, pages in `scripts/shop.mjs`): a cart and an order screen in this site's look. To use them for real, replace the two functions in `services`. The server must work out the prices itself from the codes and quantities. `placeOrder` gets the same `id` when an order is sent again, and `replaces` when it takes the place of an unpaid one. The dates (7 to 45 days ahead, never 1 to 3 January) and times of day are proposals.
+- Fees, payment and exchange rules are the shop's own (特定商取引法に基づく表記).
+- Out of season (`season` in site.json, from 販売予定期間 on the item pages; 上旬, 中旬, 下旬 read as the 1st, 11th, 21st to the 10th, 20th, last): the card says 販売期間外 and goes to the end of its group, the home page leaves it out, the item page has no way to buy. The visitor's day in Japan decides.
+- Words that the scripts put on a page stand in `#say` in shop.mjs, so that they get the site's line breaks and font.
+- オンラインショップ in the header opens `/hto_online/`, which is missing on the old site: what can be ordered, at its online price, then the shop's own rules. 求人案内 is in the phone menu and the footer.
+- `scripts/htaccess` sends the old addresses to the new ones and sets caching. Tested with Apache 2.4; the shop's plan at KAGOYA is not known yet.
