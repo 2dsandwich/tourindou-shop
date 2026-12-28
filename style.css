@@ -121,21 +121,23 @@ grid-template-columns: minmax(var(--gutter), 1fr) 128px minmax(0, 1032px) minmax
 .cart b { min-width: 20px; padding-inline: 4px; background: var(--an); color: #fff; font-size: 12px; line-height: 20px; text-align: center; border-radius: 10px; }
 @media (max-width: 1279.98px) { .cart b { position: absolute; top: 0; right: -2px; } }
 .menu summary { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -11px; }
-@media (max-width: 1023.98px) { .util [hreflang] svg, .util .find { display: none; } .util a { font: 15px/1 var(--mincho); } }
+@media (max-width: 1023.98px) { .util { margin-right: -12px; } .util :is([hreflang], .find) { display: none; } }
 [data-tone=light]:not(.scrolled, .leaving, .loading) .masthead:not(:has(.menu[open]:not(.shutting)), :not(.shut):has(li:hover > .drop, a:focus-visible + .drop, .drop :focus-visible)) { color: #fff; }
 [data-tone=light]:not(.scrolled, .leaving, .loading) .masthead:not(:has(.menu[open]:not(.shutting)), :not(.shut):has(li:hover > .drop, a:focus-visible + .drop, .drop :focus-visible)) .mark img { filter: invert(1) brightness(2); }
-.menu span { position: relative; width: 22px; height: 9px; }
-.menu span::before, .menu span::after { content: ""; position: absolute; inset: 0 0 auto; height: 1.5px; background: currentColor; }
-.menu span::after { inset: auto 0 0; }
-.menu[open]:not(.shutting) span::before { top: 3.75px; transform: rotate(45deg); }
-.menu[open]:not(.shutting) span::after { bottom: 3.75px; transform: rotate(-45deg); }
+.menu summary span { position: relative; width: 22px; height: 9px; }
+.menu summary span::before, .menu summary span::after { content: ""; position: absolute; inset: 0 0 auto; height: 1.5px; background: currentColor; }
+.menu summary span::after { inset: auto 0 0; }
+.menu[open]:not(.shutting) summary span::before { top: 3.75px; transform: rotate(45deg); }
+.menu[open]:not(.shutting) summary span::after { bottom: 3.75px; transform: rotate(-45deg); }
 .menu nav { position: fixed; inset: var(--head) 0 0; padding: 24px var(--gutter); background: #fff; overflow: auto; }
 .menu nav a { display: block; padding: 10px 0; font: 20px/1.6 var(--mincho); text-decoration: none; }
 .menu nav [aria-current] { text-decoration: underline; }
 .menu .small { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--rule); }
 .menu .small a { padding: 8px 0; font: 15px/1.7 var(--mincho); }
+.menu [hreflang] { display: flex; align-items: center; gap: 8px; }
+.menu [hreflang] svg { width: 18px; fill: currentColor; }
 html:has(.menu[open]) { overflow: hidden; }
-@media (max-width: 379.98px) { :lang(en) .mark b { letter-spacing: 0; } :lang(en) .hero li span { bottom: 80px; } .mark small { display: none; } .masthead { gap: 4px; } .mark { font-size: 20px; gap: 8px; } }
+@media (max-width: 379.98px) { :lang(en) .mark b { letter-spacing: 0; } :lang(en) .hero li span { bottom: 80px; } .mark small { display: none; } .mark { font-size: 20px; gap: 8px; } }
 @media (min-width: 1024px) {
 .masthead { gap: clamp(16px, 3vw - 8px, 44px); }
 .mark, .util { flex: none; }
@@ -691,7 +693,7 @@ input::-webkit-search-cancel-button { appearance: none; }
 .top-link { transition: opacity var(--t), visibility var(--t), border-color var(--t); }
 .loading :is(.main, .footer) { opacity: 0; transition: none; }
 .menu.shutting nav { opacity: 0; }
-.menu span::before, .menu span::after { transition: top var(--t), bottom var(--t), transform var(--t); }
+.menu summary span::before, .menu summary span::after { transition: top var(--t), bottom var(--t), transform var(--t); }
 .leaving :is(.main, .footer, .menu nav, .drop.drop, .top-link) { opacity: 0; transition: opacity .12s ease-out; }
 .menu[open] nav { animation: in var(--t); transition: opacity var(--t); }
 .masthead { transition: height var(--t), background-color var(--t); }
