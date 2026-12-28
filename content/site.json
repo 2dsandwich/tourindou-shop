@@ -1,0 +1,575 @@
+{
+ "ui": {
+  "ja": {
+   "lang_other": "English",
+   "menu": "メニュー",
+   "close": "閉じる",
+   "skip": "本文へ",
+   "cart": "カートを見る",
+   "home": "HOME",
+   "wagashi": "桃林堂の和菓子",
+   "all": "商品一覧",
+   "about": "桃林堂について",
+   "concept": "風土菓 桃林堂のこだわり",
+   "shops": "店舗案内",
+   "news": "お知らせ",
+   "faq": "よくある質問",
+   "recruit": "求人案内",
+   "more_concept": "詳細はこちらから",
+   "more_about": "詳細はこちらから",
+   "news_all": "お知らせ一覧へ",
+   "reco": "お勧めの和菓子",
+   "find": "お店を探す",
+   "sets": "詰合せ内容",
+   "qty": "数量",
+   "add": "ショッピングカートに入れる",
+   "others": "その他の商品",
+   "seats": "座席",
+   "map": "地図",
+   "addr": "住所",
+   "tel": "電話番号",
+   "hours": "営業時間",
+   "closed": "定休日",
+   "from": "{}～",
+   "order": "御注文方法",
+   "rights": "免責事項・著作権・個人情報保護・価格表示",
+   "law": "特定商取引法に基づく表記",
+   "products": "商品一覧",
+   "items": "商品一覧",
+   "cart_short": "カート",
+   "info": "商品に関する情報",
+   "prices": "価格一覧表",
+   "tearoom": "桃林堂喫茶",
+   "count": "点の商品",
+   "prev": "前へ",
+   "next": "次へ",
+   "pause": "止める",
+   "play": "再生",
+   "top": "ページの先頭へ",
+   "crumbs": "現在地",
+   "sizes": "詰合せと価格",
+   "asof": "2024年6月20日現在",
+   "search": "検索",
+   "login": "ログイン",
+   "contact": "お問い合わせ",
+   "shoponly": "店頭にて販売",
+   "online": "オンラインショップ",
+   "buy": "オンラインで購入",
+   "noshi": "のしについて"
+  },
+  "en": {
+   "lang_other": "日本語",
+   "menu": "Menu",
+   "close": "Close",
+   "skip": "Skip to content",
+   "cart": "View cart",
+   "home": "Home",
+   "wagashi": "Wagashi",
+   "all": "All wagashi",
+   "about": "About",
+   "concept": "What goes into our wagashi",
+   "shops": "Shops",
+   "news": "News",
+   "faq": "Q&A",
+   "recruit": "Jobs",
+   "more_concept": "How we make them",
+   "more_about": "Our history",
+   "news_all": "All news",
+   "reco": "Recommended",
+   "find": "Find a shop",
+   "sets": "Sets",
+   "qty": "Quantity",
+   "add": "Add to cart",
+   "others": "Other products",
+   "seats": "Seating",
+   "map": "Map",
+   "addr": "Address",
+   "tel": "Telephone",
+   "hours": "Hours",
+   "closed": "Closed",
+   "from": "From {}",
+   "order": "How to order",
+   "rights": "Disclaimer, copyright, privacy and prices",
+   "law": "Notice under the Act on Specified Commercial Transactions",
+   "products": "Products",
+   "items": "Sizes and prices",
+   "cart_short": "Cart",
+   "info": "About our products",
+   "prices": "Price list",
+   "tearoom": "Tea rooms",
+   "count": "sweets",
+   "prev": "Previous",
+   "next": "Next",
+   "pause": "Pause",
+   "play": "Play",
+   "top": "Back to top",
+   "crumbs": "You are here",
+   "sizes": "Sizes and prices",
+   "asof": "As of 20 June 2024",
+   "search": "Search",
+   "login": "Sign in",
+   "contact": "Contact us",
+   "shoponly": "Sold in our shops",
+   "online": "Online shop",
+   "buy": "Order online",
+   "noshi": "About noshi"
+  }
+ },
+ "name": {
+  "ja": "風土菓 桃林堂",
+  "en": "Fudoka Tourindou"
+ },
+ "suffix": {
+  "ja": "八尾市の「国産素材」と「手づくり」にこだわった老舗和菓子屋",
+  "en": "Wagashi from Yao, Osaka, since 1925"
+ },
+ "jobs": {
+  "img": "2020_07_陌草園　店内.jpg"
+ },
+ "social": {
+  "Instagram": "https://www.instagram.com/wagashi.tourindou",
+  "Facebook": "https://www.facebook.com/fuudoka.tourindou100"
+ },
+ "hero": {
+  "img": "2024_04_top0907.jpg",
+  "ja": [
+   "八尾で創業して100年。このご縁に深謝致します。",
+   "伝統を守り新たな味に挑み、これからも皆様に喜びをお届けします。"
+  ],
+  "en": [
+   "It is 100 years since we opened in Yao, and we are deeply thankful for the people those years have brought us.",
+   "We will keep to tradition, take up new flavours and continue to bring you sweets to enjoy."
+  ]
+ },
+ "tel": {
+  "no": "072-923-0003",
+  "ja": "営業時間（陌草園店） 9：00～17：00",
+  "en": "Hours (Hakusoen) 9:00 to 17:00"
+ },
+ "notice": {
+  "href": "/custom/202509-01/",
+  "ja": "GOCHICA、大阪産（もん）名品に認定！",
+  "en": "Gochica has been certified as an Osaka-mon Meihin (a fine product of Osaka)"
+ },
+ "intro": {
+  "ja": "桃林堂の和菓子一覧です。国産素材と手作りにこだわった、美味しい和菓子を是非ご堪能下さい。",
+  "en": "These are Tourindou's wagashi, made by hand with ingredients from Japan. We hope you enjoy them."
+ },
+ "aboutText": {
+  "ja": "1925年に大阪府八尾市で創業。翌1926年には上野店（東京都台東区）、1979年には青山店（現在の青山本店。東京都港区）と東京都内に2店出店。2009年から17年にかけて、八尾市内に3店舗出店（JR八尾駅前店・近鉄八尾駅前店・近鉄山本駅前店）し、現在に至ります。",
+  "en": "Tourindou was founded in 1925 in Yao, Osaka. Two shops in Tokyo followed: Ueno (Taito) the next year, 1926, and Aoyama (Minato) in 1979. Between 2009 and 2017 we opened three shops in Yao (JR Yao Ekimae, Kintetsu Yao Ekimae and Kintetsu Yamamoto Ekimae), which brings us to today."
+ },
+ "reco": [
+  "zenzai",
+  "christmas_tsumeawase",
+  "christmas_kotaiyaki",
+  "kaicyuu_shiruko",
+  "hitokuchi_youkan",
+  "kotaiyaki",
+  "monaka_oosaka"
+ ],
+ "order": [
+  "kotaiyaki",
+  "gochica",
+  "monaka_oosaka",
+  "dorayaki",
+  "gohuu_jyuuu",
+  "kantengurume",
+  "kazanman",
+  "fukiyose",
+  "hitokuchi_youkan",
+  "antama",
+  "kinntoki",
+  "zenzai",
+  "kaicyuu_shiruko",
+  "teuchi",
+  "christmas_kotaiyaki",
+  "mominoki",
+  "christmas_tsumeawase"
+ ],
+ "covers": {
+  "christmas_tsumeawase": "2024_11_★モミの木・サンタ鯛　20241.jpg",
+  "mominoki": "2025_12_★モミの木.jpg",
+  "teuchi": "2020_07_商品①.jpg",
+  "hitokuchi_youkan": "2020_06_本煉羊羹-1.jpg"
+ },
+ "cats": {
+  "kika": {
+   "ja": "季菓",
+   "en": "Seasonal",
+   "list": [
+    [
+     "春のお菓子",
+     "Spring sweets",
+     ""
+    ],
+    [
+     "夏のお菓子",
+     "Summer sweets",
+     ""
+    ],
+    [
+     "秋のお菓子",
+     "Autumn sweets",
+     "/category/autumn/"
+    ],
+    [
+     "冬のお菓子",
+     "Winter sweets",
+     "/category/winter/"
+    ]
+   ]
+  },
+  "kiwami": {
+   "ja": "極み",
+   "en": "Signature",
+   "list": [
+    [
+     "五智果・GOCHICA",
+     "Gochica",
+     "/gochica/"
+    ],
+    [
+     "小鯛焼",
+     "Kotaiyaki",
+     "/kotaiyaki/"
+    ],
+    [
+     "もなか大坂",
+     "Monaka Osaka",
+     "/monaka_oosaka/"
+    ],
+    [
+     "あん玉",
+     "Andama",
+     "/antama/"
+    ],
+    [
+     "丹波大納言 寒天ぐるめ",
+     "Tamba Dainagon Kanten Gurume",
+     "/kantengurume/"
+    ],
+    [
+     "本煉羊羹 など",
+     "Hon-neri yokan and others",
+     ""
+    ]
+   ]
+  },
+  "monaka": {
+   "ja": "最中",
+   "en": "Monaka",
+   "list": [
+    [
+     "もなか大坂",
+     "Monaka Osaka",
+     "/monaka_oosaka/"
+    ],
+    [
+     "五風十雨",
+     "Gofu Juu",
+     "/gohuu_jyuuu/"
+    ]
+   ]
+  },
+  "yakigashi": {
+   "ja": "焼和菓子",
+   "en": "Baked",
+   "list": [
+    [
+     "小鯛焼",
+     "Kotaiyaki",
+     "/kotaiyaki/"
+    ],
+    [
+     "華山饅",
+     "Kazanman",
+     "/kazanman/"
+    ],
+    [
+     "どらやき",
+     "Dorayaki",
+     "/dorayaki/"
+    ],
+    [
+     "吹よせ",
+     "Fukiyose",
+     "/fukiyose/"
+    ],
+    [
+     "山家",
+     "Yamaga",
+     ""
+    ],
+    [
+     "かち栗",
+     "Kachiguri",
+     ""
+    ]
+   ]
+  },
+  "sao": {
+   "ja": "棹状菓子",
+   "en": "Bars",
+   "list": [
+    [
+     "金時 ※東京限定",
+     "Kintoki * Tokyo only",
+     "/kinntoki/"
+    ],
+    [
+     "じねんじょ ※東京限定",
+     "Jinenjo * Tokyo only",
+     ""
+    ]
+   ]
+  },
+  "wajelly": {
+   "ja": "和ゼリー",
+   "en": "Jellies",
+   "list": [
+    [
+     "丹波大納言寒天ぐるめ",
+     "Tamba Dainagon Kanten Gurume",
+     "/kantengurume/"
+    ],
+    [
+     "コンフィズリー",
+     "Confiserie",
+     ""
+    ],
+    [
+     "山果野艸",
+     "Sanka Yaso",
+     ""
+    ],
+    [
+     "水ようかん",
+     "Mizu-yokan",
+     ""
+    ],
+    [
+     "桃のデザート など",
+     "Peach dessert and others",
+     ""
+    ]
+   ]
+  },
+  "keichou": {
+   "ja": "慶弔菓子",
+   "en": "Ceremonial",
+   "list": [
+    [
+     "薯蕷 ※要ご予約",
+     "Joyo * by reservation",
+     ""
+    ],
+    [
+     "桃紅李白 ※要ご予約",
+     "Toko Rihaku * by reservation",
+     ""
+    ],
+    [
+     "コンフィズリー",
+     "Confiserie",
+     ""
+    ],
+    [
+     "小鯛焼",
+     "Kotaiyaki",
+     "/kotaiyaki/"
+    ]
+   ]
+  },
+  "other": {
+   "ja": "その他",
+   "en": "Other",
+   "list": [
+    [
+     "十割手打ち蕎麦",
+     "Handmade 100% buckwheat soba",
+     "/teuchi/"
+    ]
+   ]
+  }
+ },
+ "extraCats": {
+  "winter": {
+   "ja": "冬のお菓子",
+   "en": "Winter sweets"
+  },
+  "autumn": {
+   "ja": "秋のお菓子",
+   "en": "Autumn sweets"
+  },
+  "christmas": {
+   "ja": "冬のお菓子（クリスマス）",
+   "en": "Winter sweets (Christmas)"
+  },
+  "assorted": {
+   "ja": "お菓子の詰合せ",
+   "en": "Sets of sweets"
+  }
+ },
+ "regions": [
+  {
+   "ja": "大阪府八尾市内 3店舗",
+   "en": "Yao, Osaka, 3 shops",
+   "shops": [
+    {
+     "id": "hakusoen",
+     "ja": "陌草園",
+     "en": "Hakusoen",
+     "img": "2022_07_★陌草園店.jpg",
+     "addr": [
+      "大阪府八尾市山本町南8丁目19-1",
+      "8-19-1 Yamamotocho Minami, Yao, Osaka"
+     ],
+     "tel": "072-923-0003",
+     "hours": [
+      "9時～17時<br>（喫茶：10時～16時）",
+      "9:00 to 17:00<br>(Tea room: 10:00 to 16:00)"
+     ],
+     "closed": [
+      "1月1日・2日",
+      "1 and 2 January"
+     ],
+     "tea": true,
+     "soba": true,
+     "map": 1
+    },
+    {
+     "id": "yamamoto",
+     "ja": "山本駅前店",
+     "en": "Yamamoto Ekimae",
+     "img": "2022_07_★山本駅前店.jpg",
+     "addr": [
+      "大阪府八尾市山本町1丁目8-7",
+      "1-8-7 Yamamotocho, Yao, Osaka"
+     ],
+     "tel": "072-923-0002",
+     "hours": [
+      "9時30分～15時30分",
+      "9:30 to 15:30"
+     ],
+     "closed": [
+      "毎週月曜日、1月1日～3日",
+      "Mondays, and 1 to 3 January"
+     ],
+     "map": 2
+    },
+    {
+     "id": "yao",
+     "ja": "近鉄八尾駅前店",
+     "en": "Kintetsu Yao Ekimae",
+     "img": "2022_07_★近鉄八尾駅前店.jpg",
+     "addr": [
+      "大阪府八尾市東本町3-6-12",
+      "3-6-12 Higashihonmachi, Yao, Osaka"
+     ],
+     "tel": "072-992-7580",
+     "hours": [
+      "9時～18時<br>（喫茶：11時～16時30分）",
+      "9:00 to 18:00<br>(Tea room: 11:00 to 16:30)"
+     ],
+     "closed": [
+      "1月1日～3日",
+      "1 to 3 January"
+     ],
+     "tea": true,
+     "map": 3
+    }
+   ]
+  },
+  {
+   "ja": "東京都内 1店舗",
+   "en": "Tokyo, 1 shop",
+   "shops": [
+    {
+     "id": "ueno",
+     "ja": "上野店",
+     "en": "Ueno",
+     "img": "2022_07_★上野店.jpg",
+     "addr": [
+      "東京都台東区上野桜木1丁目5-7",
+      "1-5-7 Ueno Sakuragi, Taito, Tokyo"
+     ],
+     "tel": "03-3828-9826",
+     "hours": [
+      "9時30分～17時<br>（喫茶：9時30分～17時）",
+      "9:30 to 17:00<br>(Tea room: 9:30 to 17:00)"
+     ],
+     "closed": [
+      "1月1日～3日",
+      "1 to 3 January"
+     ],
+     "tea": true,
+     "map": 0
+    }
+   ]
+  }
+ ],
+ "tea": {
+  "ja": "喫茶併設しております",
+  "en": "This shop has a tea room"
+ },
+ "soba": {
+  "ja": "「十割手打ち蕎麦」ご予約ください",
+  "en": "Handmade soba, by reservation"
+ },
+ "maps": [
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3239.247899687871!2d139.76905731561268!3d35.72012133544477!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188c29898d2d55%3A0xfd0d86c8f1c379fa!2z5qGD5p6X5aCCIOS4iumHjuW6lw!5e0!3m2!1sja!2sjp!4v1659084136302!5m2!1sja!2sjp",
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3283.3258570649855!2d135.61501971559252!3d34.621204794978716!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x600127462d36ff77%3A0x6a97ec4a1ba8cee2!2z44CSNTgxLTAwMTMg5aSn6Ziq5bqc5YWr5bC-5biC5bGx5pys55S65Y2X77yY5LiB55uu77yR77yZ4oiS77yRIOahg-ael-WggumZjOiNieWckg!5e0!3m2!1sja!2sjp!4v1659085701283!5m2!1sja!2sjp",
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3283.051220340375!2d135.6185389155926!3d34.62814589460749!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60012735e7962503%3A0x1da8fbf4e200d000!2z5qGD5p6X5aCCIOi_kemJhOWxseacrOmnheWJjeW6lw!5e0!3m2!1sja!2sjp!4v1659085003684!5m2!1sja!2sjp",
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3282.9965412630895!2d135.60131001559282!3d34.62952769453383!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x600120a9536525bf%3A0x11c99e52a475f617!2z5qGD5p6X5aCCIOi_kemJhOWFq-WwvumnheWJjeW6lw!5e0!3m2!1sja!2sjp!4v1659084954806!5m2!1sja!2sjp"
+ ],
+ "slides": [
+  {
+   "img": "hero_yokan.jpg",
+   "ja": "一口羊羹",
+   "en": "Hitokuchi yokan",
+   "href": "/hitokuchi_youkan/",
+   "tone": "dark"
+  },
+  {
+   "img": "2022_06_★もなか大坂1.jpg",
+   "ja": "もなか大坂",
+   "en": "Monaka Osaka",
+   "href": "/monaka_oosaka/",
+   "tone": "light"
+  },
+  {
+   "img": "2020_10_ぜんざい（1）-1.jpg",
+   "ja": "ぜんざい",
+   "en": "Zenzai",
+   "href": "/zenzai/",
+   "tone": "light"
+  }
+ ],
+ "season": {
+  "christmas_tsumeawase": [
+   "12-01",
+   "12-25"
+  ],
+  "christmas_kotaiyaki": [
+   "12-01",
+   "12-25"
+  ],
+  "mominoki": [
+   "12-01",
+   "12-25"
+  ],
+  "kaicyuu_shiruko": [
+   "10-11",
+   "03-10"
+  ],
+  "zenzai": [
+   "11-01",
+   "02-20"
+  ],
+  "hitokuchi_youkan": [
+   "10-01",
+   "03-31"
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+# The original photos are not published; graded/ has everything the build needs
+photos/*
+!photos/2025_09_名品ロゴマーク.png
+dist/
+.cache/
+.DS_Store
+__pycache__/
+content/todo-*.json
+PLAN.md

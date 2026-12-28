@@ -1,0 +1,1002 @@
+{
+ "title": [
+  "価格一覧表",
+  "Price list"
+ ],
+ "sheet1": {
+  "h": [
+   "お菓子",
+   "Sweets"
+  ],
+  "items": [
+   {
+    "name": [
+     "もなか大坂",
+     "Monaka Osaka"
+    ],
+    "line": [
+     "1925年創業以来のロングセラー",
+     "A long-time seller since we opened in 1925"
+    ],
+    "keeps": [
+     "約5日",
+     "About 5 days"
+    ],
+    "allergens": null,
+    "slug": "monaka_oosaka",
+    "groups": [
+     {
+      "label": null,
+      "note": null,
+      "rows": [
+       [
+        [
+         "1本",
+         "1 piece"
+        ],
+        "￥270"
+       ],
+       [
+        [
+         "3本入",
+         "Box of 3"
+        ],
+        "￥870"
+       ],
+       [
+        [
+         "5本入",
+         "Box of 5"
+        ],
+        "￥1,460"
+       ],
+       [
+        [
+         "10本入",
+         "Box of 10"
+        ],
+        "￥2,920"
+       ],
+       [
+        [
+         "16本入",
+         "Box of 16"
+        ],
+        "￥4,540"
+       ],
+       [
+        [
+         "20本入",
+         "Box of 20"
+        ],
+        "￥5,680"
+       ],
+       [
+        [
+         "24本入",
+         "Box of 24"
+        ],
+        "￥6,760"
+       ],
+       [
+        [
+         "32本入",
+         "Box of 32"
+        ],
+        "￥8,980"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": [
+     "五智果",
+     "Gochica"
+    ],
+    "line": [
+     "果実根菜の風味そのままの蜜菓子",
+     "Candied fruit and root vegetables that keep their own flavour"
+    ],
+    "keeps": [
+     "未開封で約20日",
+     "About 20 days unopened"
+    ],
+    "allergens": [
+     "一部商品りんご使用",
+     "Some items contain apple"
+    ],
+    "slug": "gochica",
+    "groups": [
+     {
+      "label": [
+       "包",
+       "Wrapped packs"
+      ],
+      "note": [
+       "赤の包：無花果・洋梨・蓮根・八朔・蕗\n緑の包：人参・ポンテローザ・金柑・牛蒡・梨",
+       "Red wrapper: fig, pear, lotus root, hassaku citrus, fuki (butterbur)\nGreen wrapper: carrot, Ponderosa lemon, kumquat, burdock, Japanese pear"
+      ],
+      "rows": [
+       [
+        [
+         "各（1包）",
+         "1 pack, each colour"
+        ],
+        "￥970"
+       ],
+       [
+        [
+         "2包入",
+         "2 packs"
+        ],
+        "￥2,050"
+       ]
+      ]
+     },
+     {
+      "label": [
+       "箱入",
+       "Boxed"
+      ],
+      "note": [
+       "9種類以上の果物・野菜使用。中箱・大箱・特大箱は要ご予約。",
+       "Made with 9 or more kinds of fruit and vegetables. Order the medium, large and extra large boxes in advance."
+      ],
+      "rows": [
+       [
+        [
+         "小箱",
+         "Small box"
+        ],
+        "￥1,670"
+       ],
+       [
+        [
+         "中箱（要ご予約）",
+         "Medium box (order in advance)"
+        ],
+        "￥2,780"
+       ],
+       [
+        [
+         "大箱（要ご予約）",
+         "Large box (order in advance)"
+        ],
+        "￥4,120"
+       ],
+       [
+        [
+         "特大箱（要ご予約）",
+         "Extra large box (order in advance)"
+        ],
+        "￥6,680"
+       ]
+      ]
+     },
+     {
+      "label": [
+       "小袋入（GOCHICA）",
+       "Small bags (GOCHICA)"
+      ],
+      "note": [
+       "素材毎に個包装：蓮根・金柑・レモン・花梨・人参・八朔・生姜・青林檎・洋梨・ポンテローザ",
+       "Each ingredient is bagged separately: lotus root, kumquat, lemon, Chinese quince, carrot, hassaku citrus, ginger, green apple, pear, Ponderosa lemon"
+      ],
+      "rows": [
+       [
+        [
+         "各",
+         "Each bag"
+        ],
+        "￥520"
+       ],
+       [
+        [
+         "4種入",
+         "4 kinds"
+        ],
+        "￥2,250"
+       ],
+       [
+        [
+         "8種入",
+         "8 kinds"
+        ],
+        "￥4,380"
+       ],
+       [
+        [
+         "12種入",
+         "12 kinds"
+        ],
+        "￥6,520"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": [
+     "どらやき",
+     "Dorayaki"
+    ],
+    "line": [
+     "一枚一枚手焼きしたふんわり生地のどらやき",
+     "Soft pancakes, each one cooked by hand"
+    ],
+    "keeps": [
+     "未開封で約7日",
+     "About 7 days unopened"
+    ],
+    "allergens": [
+     "卵・小麦・大豆使用",
+     "Contains egg, wheat and soybeans"
+    ],
+    "slug": "dorayaki",
+    "groups": [
+     {
+      "label": null,
+      "note": null,
+      "rows": [
+       [
+        [
+         "1個",
+         "1 piece"
+        ],
+        "￥300"
+       ],
+       [
+        [
+         "5個入",
+         "Box of 5"
+        ],
+        "￥1,720"
+       ],
+       [
+        [
+         "8個入",
+         "Box of 8"
+        ],
+        "￥2,680"
+       ],
+       [
+        [
+         "10個入",
+         "Box of 10"
+        ],
+        "￥3,280"
+       ],
+       [
+        [
+         "15個入",
+         "Box of 15"
+        ],
+        "￥4,840"
+       ],
+       [
+        [
+         "20個入",
+         "Box of 20"
+        ],
+        "￥6,560"
+       ],
+       [
+        [
+         "24個入",
+         "Box of 24"
+        ],
+        "￥7,760"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": [
+     "小鯛焼",
+     "Kotaiyaki"
+    ],
+    "line": [
+     "しっぽ迄丹波大納言粒餡たっぷり",
+     "Full of chunky Tamba Dainagon bean paste, right to the tail"
+    ],
+    "keeps": [
+     "約3日",
+     "About 3 days"
+    ],
+    "allergens": [
+     "卵・小麦使用",
+     "Contains egg and wheat"
+    ],
+    "slug": "kotaiyaki",
+    "groups": [
+     {
+      "label": null,
+      "note": null,
+      "rows": [
+       [
+        [
+         "1個",
+         "1 piece"
+        ],
+        "￥290"
+       ]
+      ]
+     },
+     {
+      "label": [
+       "竹篭",
+       "Bamboo basket"
+      ],
+      "note": null,
+      "rows": [
+       [
+        [
+         "5個入",
+         "Basket of 5"
+        ],
+        "￥1,740"
+       ],
+       [
+        [
+         "7個入",
+         "Basket of 7"
+        ],
+        "￥2,390"
+       ],
+       [
+        [
+         "10個入",
+         "Basket of 10"
+        ],
+        "￥3,470"
+       ],
+       [
+        [
+         "15個入",
+         "Basket of 15"
+        ],
+        "￥5,090"
+       ],
+       [
+        [
+         "20個入",
+         "Basket of 20"
+        ],
+        "￥6,590"
+       ],
+       [
+        [
+         "25個入",
+         "Basket of 25"
+        ],
+        "￥8,040"
+       ]
+      ]
+     },
+     {
+      "label": [
+       "化粧箱",
+       "Gift box"
+      ],
+      "note": [
+       "上記他、20個入、25個入、30個入もございます。",
+       "Boxes of 20, 25 and 30 are also available."
+      ],
+      "rows": [
+       [
+        [
+         "2個入",
+         "Box of 2"
+        ],
+        "￥700"
+       ],
+       [
+        [
+         "3個入",
+         "Box of 3"
+        ],
+        "￥1,030"
+       ],
+       [
+        [
+         "5個入",
+         "Box of 5"
+        ],
+        "￥1,610"
+       ],
+       [
+        [
+         "8個入",
+         "Box of 8"
+        ],
+        "￥2,490"
+       ],
+       [
+        [
+         "10個入",
+         "Box of 10"
+        ],
+        "￥3,120"
+       ],
+       [
+        [
+         "15個入",
+         "Box of 15"
+        ],
+        "￥4,570"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": [
+     "丹波大納言寒天ぐるめ",
+     "Tamba Dainagon Kanten Gurume"
+    ],
+    "line": [
+     "一鞘ずつ手摘みし、天日干しした小豆",
+     "Azuki picked by hand one pod at a time and dried in the sun"
+    ],
+    "keeps": [
+     "未開封で約30日",
+     "About 30 days unopened"
+    ],
+    "allergens": null,
+    "slug": "kantengurume",
+    "groups": [
+     {
+      "label": null,
+      "note": null,
+      "rows": [
+       [
+        [
+         "1個",
+         "1 piece"
+        ],
+        "￥620"
+       ],
+       [
+        [
+         "2個入",
+         "Box of 2"
+        ],
+        "￥1,400"
+       ],
+       [
+        [
+         "3個入",
+         "Box of 3"
+        ],
+        "￥2,030"
+       ],
+       [
+        [
+         "6個入",
+         "Box of 6"
+        ],
+        "￥4,000"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": [
+     "崋山饅",
+     "Kazanman"
+    ],
+    "line": [
+     "漉し餡の焼き饅頭",
+     "Baked manju filled with smooth bean paste"
+    ],
+    "keeps": [
+     "約5日",
+     "About 5 days"
+    ],
+    "allergens": [
+     "卵・小麦・乳・大豆使用",
+     "Contains egg, wheat, milk and soybeans"
+    ],
+    "slug": "kazanman",
+    "groups": [
+     {
+      "label": null,
+      "note": [
+       "上記他、30個入、35個入、40個入もございます。",
+       "Boxes of 30, 35 and 40 are also available."
+      ],
+      "rows": [
+       [
+        [
+         "1個",
+         "1 piece"
+        ],
+        "￥230"
+       ],
+       [
+        [
+         "2個入",
+         "Box of 2"
+        ],
+        "￥490"
+       ],
+       [
+        [
+         "3個入",
+         "Box of 3"
+        ],
+        "￥740"
+       ],
+       [
+        [
+         "5個入",
+         "Box of 5"
+        ],
+        "￥1,260"
+       ],
+       [
+        [
+         "8個入",
+         "Box of 8"
+        ],
+        "￥2,010"
+       ],
+       [
+        [
+         "10個入",
+         "Box of 10"
+        ],
+        "￥2,520"
+       ],
+       [
+        [
+         "15個入",
+         "Box of 15"
+        ],
+        "￥3,670"
+       ],
+       [
+        [
+         "20個入",
+         "Box of 20"
+        ],
+        "￥4,880"
+       ],
+       [
+        [
+         "25個入",
+         "Box of 25"
+        ],
+        "￥6,030"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": [
+     "あん玉・柚あん玉",
+     "Andama and Yuzu andama"
+    ],
+    "line": [
+     "金時（粒餡）と柚子餡を茶巾絞り",
+     "Kintoki (chunky bean paste) and yuzu bean paste, each twisted into shape in a cloth"
+    ],
+    "keeps": [
+     "未開封で約20日",
+     "About 20 days unopened"
+    ],
+    "allergens": null,
+    "slug": "antama",
+    "groups": [
+     {
+      "label": null,
+      "note": null,
+      "rows": [
+       [
+        [
+         "1個（各）",
+         "1 piece, either kind"
+        ],
+        "￥260"
+       ],
+       [
+        [
+         "4個入",
+         "Box of 4"
+        ],
+        "￥1,100"
+       ],
+       [
+        [
+         "8個入",
+         "Box of 8"
+        ],
+        "￥2,300"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": [
+     "五風十雨",
+     "Gofu Juu"
+    ],
+    "line": [
+     "大納言粒餡と柚子餡の手詰め最中",
+     "Monaka you fill yourself, with Dainagon or yuzu bean paste"
+    ],
+    "keeps": [
+     "未開封で約30日",
+     "About 30 days unopened"
+    ],
+    "allergens": null,
+    "slug": "gohuu_jyuuu",
+    "groups": [
+     {
+      "label": null,
+      "note": null,
+      "rows": [
+       [
+        [
+         "1箱（各）",
+         "1 box, either kind"
+        ],
+        "￥1,000"
+       ],
+       [
+        [
+         "2箱入",
+         "2-box set"
+        ],
+        "￥2,280"
+       ],
+       [
+        [
+         "3箱入",
+         "3-box set"
+        ],
+        "￥3,000"
+       ],
+       [
+        [
+         "4箱入",
+         "4-box set"
+        ],
+        "￥4,000"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": [
+     "吹きよせ",
+     "Fukiyose"
+    ],
+    "line": [
+     "抹茶・胡麻・生姜を使った和風クッキー",
+     "Japanese-style cookies with matcha, sesame and ginger"
+    ],
+    "keeps": [
+     "未開封で約30日",
+     "About 30 days unopened"
+    ],
+    "allergens": [
+     "卵・小麦・胡麻・大豆使用",
+     "Contains egg, wheat, sesame and soybeans"
+    ],
+    "slug": "fukiyose",
+    "groups": [
+     {
+      "label": null,
+      "note": null,
+      "rows": [
+       [
+        [
+         "1箱",
+         "1 box"
+        ],
+        "￥780"
+       ],
+       [
+        [
+         "2箱入",
+         "2-box set"
+        ],
+        "￥1,780"
+       ],
+       [
+        [
+         "3箱入",
+         "3-box set"
+        ],
+        "￥2,620"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": [
+     "本煉羊羹",
+     "Honneri yokan"
+    ],
+    "line": [
+     "丹念に時間をかけて煉り上げた羊羹",
+     "Cooked down slowly and with care"
+    ],
+    "keeps": [
+     "未開封で約60日",
+     "About 60 days unopened"
+    ],
+    "allergens": null,
+    "slug": "hitokuchi_youkan",
+    "groups": [
+     {
+      "label": null,
+      "note": [
+       "桃林羹・珊瑚羹・碾茶羹",
+       "Torin-kan, Sango-kan and Tencha-kan"
+      ],
+      "rows": [
+       [
+        [
+         "一口羊羹（各）",
+         "Bite-size yokan, each"
+        ],
+        "￥520"
+       ],
+       [
+        [
+         "3個入",
+         "Box of 3"
+        ],
+        "￥1,720"
+       ],
+       [
+        [
+         "9個入",
+         "Box of 9"
+        ],
+        "￥4,900"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": [
+     "コンフィズリー",
+     "Confiserie"
+    ],
+    "line": [
+     "キラキラ砂糖をまぶした洋酒のゼリー",
+     "Liqueur jellies coated in sparkling sugar"
+    ],
+    "keeps": [
+     "未開封で約45日",
+     "About 45 days unopened"
+    ],
+    "allergens": null,
+    "slug": null,
+    "groups": [
+     {
+      "label": null,
+      "note": null,
+      "rows": [
+       [
+        [
+         "1袋",
+         "1 bag"
+        ],
+        "￥880"
+       ],
+       [
+        [
+         "ウェック瓶入（要ご予約）",
+         "In a Weck jar (order in advance)"
+        ],
+        "￥1,650"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "sheet2": {
+  "h": [
+   "詰合せ",
+   "Assorted boxes"
+  ],
+  "boxes": [
+   {
+    "no": 1,
+    "contents": [
+     "もなか大坂・崋山饅・どらやき 各2個",
+     "2 each of Monaka Osaka, Kazanman and Dorayaki"
+    ],
+    "price": "￥1,770",
+    "allergens": [
+     "卵・小麦・乳・大豆の使用商品を含む",
+     "Includes items made with egg, wheat, milk and soybeans"
+    ],
+    "note": null,
+    "img": "price_box_01.jpg"
+   },
+   {
+    "no": 2,
+    "contents": [
+     "吹きよせ・五風十雨 各1箱",
+     "1 box each of Fukiyose and Gofu Juu"
+    ],
+    "price": "￥2,060",
+    "allergens": [
+     "卵・小麦・胡麻・大豆の使用商品を含む",
+     "Includes items made with egg, wheat, sesame and soybeans"
+    ],
+    "note": null,
+    "img": "price_box_02.jpg"
+   },
+   {
+    "no": 3,
+    "contents": [
+     "もなか大坂・崋山饅・どらやき 各2個、あん玉・柚あん玉 各1個",
+     "2 each of Monaka Osaka, Kazanman and Dorayaki, and 1 each of Andama and Yuzu andama"
+    ],
+    "price": "￥2,340",
+    "allergens": [
+     "卵・小麦・乳・大豆の使用商品を含む",
+     "Includes items made with egg, wheat, milk and soybeans"
+    ],
+    "note": null,
+    "img": "price_box_03.jpg"
+   },
+   {
+    "no": 4,
+    "contents": [
+     "もなか大坂 4本、どらやき・あん玉・柚あん玉 各2個",
+     "4 Monaka Osaka, and 2 each of Dorayaki, Andama and Yuzu andama"
+    ],
+    "price": "￥2,940",
+    "allergens": [
+     "卵・小麦・大豆の使用商品を含む",
+     "Includes items made with egg, wheat and soybeans"
+    ],
+    "note": null,
+    "img": "price_box_04.jpg"
+   },
+   {
+    "no": 5,
+    "contents": [
+     "もなか大坂・小鯛焼 各5個",
+     "5 each of Monaka Osaka and Kotaiyaki"
+    ],
+    "price": "￥3,020",
+    "allergens": [
+     "卵・小麦の使用商品を含む",
+     "Includes items made with egg and wheat"
+    ],
+    "note": null,
+    "img": "price_box_05.jpg"
+   },
+   {
+    "no": 6,
+    "contents": [
+     "崋山饅 5個、もなか大坂 8本",
+     "5 Kazanman and 8 Monaka Osaka"
+    ],
+    "price": "￥3,530",
+    "allergens": [
+     "卵・小麦・乳・大豆の使用商品を含む",
+     "Includes items made with egg, wheat, milk and soybeans"
+    ],
+    "note": null,
+    "img": "price_box_06.jpg"
+   },
+   {
+    "no": 7,
+    "contents": [
+     "吹きよせ・五智果小箱 各1箱、寒天ぐるめ 2個",
+     "1 box each of Fukiyose and Gochica (small box), and 2 Kanten Gurume"
+    ],
+    "price": "￥3,970",
+    "allergens": [
+     "卵・小麦・胡麻・大豆の使用商品を含む",
+     "Includes items made with egg, wheat, sesame and soybeans"
+    ],
+    "note": null,
+    "img": "price_box_07.jpg"
+   },
+   {
+    "no": 8,
+    "contents": [
+     "寒天ぐるめ 3個、GOCHICA 4種",
+     "3 Kanten Gurume and 4 kinds of GOCHICA"
+    ],
+    "price": "￥4,160",
+    "allergens": [
+     "りんごの使用商品を含む場合あり",
+     "May include items made with apple"
+    ],
+    "note": null,
+    "img": "price_box_08.jpg"
+   },
+   {
+    "no": 9,
+    "contents": [
+     "五風十雨・五智果小箱 各1箱、寒天ぐるめ 2個",
+     "1 box each of Gofu Juu and Gochica (small box), and 2 Kanten Gurume"
+    ],
+    "price": "￥4,190",
+    "allergens": null,
+    "note": [
+     "五風十雨は、大納言または柚子餡をお選びください",
+     "For Gofu Juu, please choose Dainagon or yuzu bean paste."
+    ],
+    "img": "price_box_09.jpg"
+   },
+   {
+    "no": 10,
+    "contents": [
+     "もなか大坂 6本、崋山饅・どらやき 各5個",
+     "6 Monaka Osaka, and 5 each of Kazanman and Dorayaki"
+    ],
+    "price": "￥4,550",
+    "allergens": [
+     "卵・小麦・乳・大豆の使用商品を含む",
+     "Includes items made with egg, wheat, milk and soybeans"
+    ],
+    "note": null,
+    "img": "price_box_10.jpg"
+   },
+   {
+    "no": 11,
+    "contents": [
+     "もなか大坂・崋山饅 8個、どらやき 5個",
+     "8 each of Monaka Osaka and Kazanman, and 5 Dorayaki"
+    ],
+    "price": "￥5,840",
+    "allergens": [
+     "卵・小麦・乳・大豆の使用商品を含む",
+     "Includes items made with egg, wheat, milk and soybeans"
+    ],
+    "note": null,
+    "img": "price_box_11.jpg"
+   },
+   {
+    "no": 12,
+    "contents": [
+     "もなか大坂 10本、小鯛焼 篭10個入",
+     "10 Monaka Osaka and a basket of 10 Kotaiyaki"
+    ],
+    "price": "￥6,510",
+    "allergens": [
+     "卵・小麦の使用商品を含む",
+     "Includes items made with egg and wheat"
+    ],
+    "note": null,
+    "img": "price_box_12.jpg"
+   },
+   {
+    "no": 13,
+    "contents": [
+     "もなか大坂 8本、どらやき 5個、吹きよせ 1箱、崋山饅 10個",
+     "8 Monaka Osaka, 5 Dorayaki, 1 box of Fukiyose and 10 Kazanman"
+    ],
+    "price": "￥7,190",
+    "allergens": [
+     "卵・小麦・乳・胡麻・大豆の使用商品を含む",
+     "Includes items made with egg, wheat, milk, sesame and soybeans"
+    ],
+    "note": null,
+    "img": "price_box_13.jpg"
+   }
+  ]
+ }
+}
