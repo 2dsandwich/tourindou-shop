@@ -62,5 +62,5 @@ It does what the site before did: a set, a quantity, the cart. The old site had 
 - Fees, payment and exchange rules are the shop's own (特定商取引法に基づく表記).
 - Out of season (`season` in site.json, from 販売予定期間 on the item pages; 上旬, 中旬, 下旬 read as the 1st, 11th, 21st to the 10th, 20th, last): the card says 販売期間外 and goes to the end of its group, the home page leaves it out, the item page has no way to buy. The visitor's day in Japan decides.
 - Words that the scripts put on a page stand in `#say` in shop.mjs, so that they get the site's line breaks and font.
-- オンラインショップ in the header opens `/hto_online/`, which is missing on the old site: what can be ordered, at its online price, then the shop's own rules. 求人案内 is in the phone menu and the footer.
+- オンラインショップ in the header opens `/hto_online/`, which is missing on the old site: what can be ordered, at its online price, then the shop's own rules. 求人案内 is in the phone menu and the footer. Below 1024px the other language is in the menu too, not in the header.
 - `scripts/htaccess` sends the old addresses to the new ones and sets caching. Tested with Apache 2.4; the shop's plan at KAGOYA is not known yet.

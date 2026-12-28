@@ -145,7 +145,7 @@ function build(lang) {
       const nav = [['/wagashi/', ui.wagashi], ['/hto_online/', ui.online], ['/shoplist/', ui.shops], ['/aboutus/', ui.about], ['/custom/', ui.news], ['/faq/', ui.faq], ['/recruit/', ui.recruit]];
       const on = (p) => (p === path ? ' aria-current="page"' : path.startsWith(p) || (p === '/wagashi/' && (path.startsWith('/category/') || bySlug[path.slice(1, -1)])) ? ' aria-current="true"' : '');
       const links = nav.map(([p, l]) => `<li><a href="${url(p)}"${on(p)}>${l}</a></li>`).join('');
-      const other = `<a href="${up}${L ? '' : 'en/'}${path.slice(1)}index.html" lang="${L ? 'ja' : 'en'}" hreflang="${L ? 'ja' : 'en'}">${ui.lang_other}</a>`;
+      const other = `<a href="${up}${L ? '' : 'en/'}${path.slice(1)}index.html" lang="${L ? 'ja' : 'en'}" hreflang="${L ? 'ja' : 'en'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${GLOBE}"/></svg><span>${ui.lang_other}</span></a>`;
       // Menu under 桃林堂の和菓子: every category with its sweets, and what a buyer looks up
       const mega = `<div class="drop"><div class="wrap"><ul class="mega">${MAIN.map((k) => `${catLink(k).slice(0, -5)}<ul>${k === 'assorted' ? '' : cats[k].list.filter((i) => i[2]).map((i) => `<li><a href="${url(i[2])}"><span>${i[L].replace(/ など| and others/, '')}</span></a></li>`).join('')}</ul></li>`).join('')}</ul>
 <div><p>${ui.info}</p><ul>${[['/wagashi/', ui.all], ['/hto_online/', ui.online], ['/how_to_order/', ui.order], ['/t_tearoom_info/', ui.tearoom]].map(([p, l]) => `<li><a href="${url(p)}"><span>${l}</span></a></li>`).join('')}</ul></div></div></div>`;
@@ -171,9 +171,9 @@ ${desc ? `<meta name="description" content="${esc(plain(desc))}">\n` : ''}${SITE
 <header class="masthead">
 <a class="mark" href="${url('/')}" aria-label="${esc(name)}"><img src="${up}emblem.svg" alt="" width="892" height="646"><span lang="ja"><small>風土菓</small> 桃林堂</span>${L ? '<b>Tourindou</b>' : ''}</a>
 <nav class="nav"><ul>${links.replace(/<li><a [^>]*>[^<]*<\/a><\/li>$/, '').replace(/<a (.*?)<\/a><\/li>/, `<a data-cat="all" $1<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5"/></svg></a>${mega}</li>`)}</ul></nav>
-<p class="util"><a class="find" href="${url('/search/')}" title="${ui.search}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${SEARCH}"/></svg><span>${ui.search}</span></a>${other.replace('>', '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + GLOBE + '"/></svg><span>').replace('</a>', '</span></a>')}<a class="cart" href="${SITE ? `${ORDER}?user=${USER}&amp;rm=html&amp;rmode=1&amp;smode=ip` : url('/cart/')}" aria-label="${ui.cart}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${CART}"/></svg><span>${ui.cart_short}</span><b hidden></b></a></p>
+<p class="util"><a class="find" href="${url('/search/')}" title="${ui.search}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${SEARCH}"/></svg><span>${ui.search}</span></a>${other}<a class="cart" href="${SITE ? `${ORDER}?user=${USER}&amp;rm=html&amp;rmode=1&amp;smode=ip` : url('/cart/')}" aria-label="${ui.cart}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${CART}"/></svg><span>${ui.cart_short}</span><b hidden></b></a></p>
 <details class="menu"><summary aria-label="${ui.menu}" data-close="${ui.close}"><span></span></summary>
-<nav aria-label="${ui.menu}"><ul>${links}</ul><ul class="small"><li><a href="${url('/search/')}">${ui.search}</a></li>${foot.filter(([p]) => !/recruit|rights|law|price-list|hto_online/.test(p)).map(([p, l]) => `<li><a href="${url(p)}">${l}</a></li>`).join('')}</ul></nav></details>
+<nav aria-label="${ui.menu}"><ul>${links}</ul><ul class="small"><li>${other}</li><li><a href="${url('/search/')}">${ui.search}</a></li>${foot.filter(([p]) => !/recruit|rights|law|price-list|hto_online/.test(p)).map(([p, l]) => `<li><a href="${url(p)}">${l}</a></li>`).join('')}</ul></nav></details>
 </header>
 <main class="main${cls === 'home' || sweet ? '' : ' inner'}" id="main">
 ${side}${html}
