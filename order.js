@@ -173,8 +173,8 @@ location.replace(to('checkout/complete/')); return true;
 };
 const draw = () => { count(); if ($('#cart')) drawCart(); };
 draw();
-const fresh = () => { if ($('#checkout, #mailed')) location.reload(); else draw(); };
-d.addEventListener('prerenderingchange', fresh); addEventListener('pageshow', (e) => e.persisted && fresh()); addEventListener('storage', draw);
+const fresh = (e) => { if ($('#checkout, #mailed')) { e.stopImmediatePropagation(); d.documentElement.classList.add('loading'); asLeft(); location.reload(); } else draw(); };   // not shown (site.js) before it has reloaded
+d.addEventListener('prerenderingchange', fresh); addEventListener('pageshow', (e) => e.persisted && fresh(e)); addEventListener('storage', draw);
 if ($('#checkout')) wizard();
 if ($('#mailed')) {
 const last = visit.get('last');

@@ -26,14 +26,34 @@ $$('a[hreflang]').forEach((a) => { a.hash = k; });
 };
 if (list) { pick(); addEventListener('hashchange', () => smoothly(() => pick(true))); }
 const place = (hash) => { try { return d.getElementById(decodeURIComponent(hash.slice(1))); } catch { return null; } };
-const shown = (fn) => (d.prerendering ? d.addEventListener('prerenderingchange', fn, { once: true }) : fn());
+const parts = () => $$('.main :is(section, article, li, h2, h3, p, img, tr, dt, dd, details):not(.side)').filter((x) => x.getClientRects().length);
+const top = (x) => x.getBoundingClientRect().top;
+const bare = (url) => url.split(/[?#]/)[0].replace(/index\.html$/, '');
+const twin = bare(d.querySelector('a[hreflang]').href);
+const mark = () => {
+const all = parts(), i = all.findIndex((x) => top(x) >= 0);
+try { sessionStorage.setItem('tourindou-place', JSON.stringify([twin, scrollY > 16 ? i : -1, i < 0 ? 0 : top(all[i])])); } catch { /* keeps nothing: starts at the top */ }
+};
+const land = () => {
+let spot; try { spot = JSON.parse(sessionStorage.getItem('tourindou-place')); sessionStorage.removeItem('tourindou-place'); } catch { /* as above */ }
+const x = spot?.[0] === bare(location.href) && parts()[spot[1]];
+if (x) scrollTo({ top: scrollY + top(x) - spot[2], behavior: 'instant' });
+else if (location.hash) place(location.hash)?.scrollIntoView();
+};
 const inView = (i) => { if (i.closest('.hero li:not(.on)')) return false; const b = i.getBoundingClientRect(); return b.top < innerHeight && b.bottom > 0; };
-if (location.hash) place(location.hash)?.scrollIntoView();   // go there first, so the photos in view are the right ones
-const photos = $$('.main img').filter((i) => i.loading !== 'lazy' || inView(i));
-photos.forEach((i) => { i.loading = 'eager'; });       // a lazy one scrolled out of view would never finish
 const fonts = (async () => { do { d.body.offsetWidth; await new Promise((r) => setTimeout(r, 40)); } while ([...d.fonts].some((f) => f.status === 'loading')); })();
-Promise.all([fonts, ...photos.map((i) => i.decode().catch(() => {}))]).then(() => shown(() => requestAnimationFrame(() => root.classList.remove('loading'))))
+clearTimeout(giveUp);                                                    // <head>'s own 4 s, for when this file never comes. Left running, it would go off in a page kept for the back button
+const ready = () => {
+land();                                                                // go there first, so the photos in view are the right ones
+const photos = $$('.main img').filter((i) => i.loading !== 'lazy' || inView(i));
+photos.forEach((i) => { i.loading = 'eager'; });                       // a lazy one scrolled out of view would never finish
+return Promise.race([Promise.all([fonts, ...photos.map((i) => i.decode().catch(() => {}))]), new Promise((r) => setTimeout(r, 4000))]);
+};
+const reveal = (...more) => { d.body.offsetWidth; root.classList.remove('loading', ...more); moved(); };
+const again = () => { root.classList.add('loading'); asLeft(); kept = ''; };
+const start = () => ready().then(() => requestAnimationFrame(() => reveal()))
 .then(() => $$('[data-in] img, .hero img').forEach((i) => { i.loading = 'eager'; }));   // so a tab never shows an empty photo
+if (d.prerendering) { ready(); d.addEventListener('prerenderingchange', () => { again(); start(); }, { once: true }); } else start();
 addEventListener('scroll', () => $$('.rail img').forEach((i) => { i.loading = 'eager'; }), { once: true, passive: true });
 fonts.then(() => $$('.util a:not(.find) span').forEach((s) => { if (s.scrollWidth) s.style.setProperty('--w', `${s.scrollWidth}px`); }));
 let leave = 0;
@@ -42,15 +62,21 @@ const a = e.target.closest('a[href]');
 if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
 if (list && a.dataset.cat) { e.preventDefault(); location.hash = a.dataset.cat; return; }
 if (a.href === location.href.split('#')[0]) { e.preventDefault(); shut(); scrollTo({ top: 0, behavior: motion.matches ? 'smooth' : 'auto' }); return; }   // already on this page
+if (a.hreflang) mark();
 if (!motion.matches) return;
 const spot = a.hash && a.pathname === location.pathname && !d.body.matches('.bare') && !a.matches('.skip') && place(a.hash);
 if (spot) { e.preventDefault(); history.pushState(null, '', a.hash); spot.scrollIntoView({ behavior: 'smooth' }); spot.tabIndex = -1; spot.focus({ preventScroll: true }); return; }
 if (!/^(https?|file):$/.test(a.protocol) || a.origin !== location.origin || (a.hash && a.pathname === location.pathname)) return;
 e.preventDefault();
 clearTimeout(leave);
-if (root.classList.contains('leaving')) { location.href = a.href; return; }
+const go = () => { location.href = a.href; leave = setTimeout(() => { root.classList.remove('leaving', 'other'); shut(true); next = under; moved(); }, 3000); };
+const li = a.closest('.nav > ul > li'), other = a.hreflang || /\/checkout\/(index\.html)?$/.test(a.pathname);
+root.classList.toggle('other', !!other);
+next = li ? names.indexOf(li) + 1 : other ? 'x' : under; keep(next);
+if (root.classList.contains('leaving')) return go();
 root.classList.add('leaving');
-leave = setTimeout(() => { location.href = a.href; leave = setTimeout(() => root.classList.remove('leaving'), 3000); }, 120);
+if (menu.open) menu.classList.add('shutting');
+leave = setTimeout(go, 120);
 });
 d.addEventListener('click', (e) => {
 const x = e.target.closest('summary')?.parentElement;
@@ -75,7 +101,14 @@ clearTimeout(leaving);
 menu.classList.toggle('shutting', now !== true && menu.open && motion.matches);
 if (menu.matches('.shutting')) leaving = setTimeout(shut, 300, true); else menu.open = false;
 };
-const moved = () => { root.classList.toggle('scrolled', scrollY > (root.classList.contains('scrolled') ? 4 : 16)); root.classList.toggle('far', scrollY > innerHeight); };
+const names = $$('.nav > ul > li'), under = d.body.matches('.bare') ? 'x' : names.findIndex((li) => li.querySelector(':scope > [aria-current]')) + 1;
+let next = under, kept = '';                                                           // 's' when low, the number of the underlined name (x: no names, at the checkout), the language
+const keep = (n) => { const k = `${root.classList.contains('scrolled') ? 's' : ''}${n}${root.lang}`; if (k !== kept) try { sessionStorage.setItem('tourindou-head', kept = k); } catch { /* keeps nothing: the next header starts large */ } };
+const moved = () => {
+if (motion.matches && root.classList.contains('loading')) return;
+root.classList.toggle('scrolled', scrollY > (root.classList.contains('scrolled') ? 4 : 16)); root.classList.toggle('far', scrollY > innerHeight);
+keep(next);
+};
 addEventListener('scroll', moved, { passive: true }); moved();
 d.querySelector('.top-link').addEventListener('click', (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: motion.matches ? 'smooth' : 'auto' }); });
 d.addEventListener('keydown', (e) => { if (e.key === 'Escape') head.classList.add('shut'); });
@@ -101,7 +134,7 @@ clearTimeout(timer); if (on) timer = setTimeout(next, 7000);
 const play = (v) => { on = v; clearTimeout(timer); if (v) timer = setTimeout(next, 7000); pause.classList.toggle('off', !v); pause.setAttribute('aria-label', words[+!v]); };
 dots.forEach((b, i) => b.addEventListener('click', () => { play(false); if (i !== at) smoothly(() => show(i, true)); }));
 pause.addEventListener('click', () => play(!on));
-d.querySelector('.hero-nav').hidden = false; shown(() => play(on));
+d.querySelector('.hero-nav').hidden = false; if (d.prerendering) d.addEventListener('prerenderingchange', () => play(on), { once: true }); else play(on);
 }
 $$('.rail').forEach((r) => {
 const ul = r.querySelector('ul'), arrows = [...r.querySelectorAll('.arrow')];
@@ -116,7 +149,7 @@ eye.unobserve(i); i.decode().catch(() => {}).then(() => i.classList.add('in'));
 }));
 $$('.main img').filter((i) => !i.closest('.hero, .noren, .rail, [data-in]') && i.getBoundingClientRect().top > innerHeight).forEach((i) => { i.classList.add('soon'); eye.observe(i); });
 }
-addEventListener('pageshow', (e) => { if (e.persisted) { clearTimeout(leave); root.classList.remove('leaving'); shut(true); } });
+addEventListener('pageshow', (e) => { if (e.persisted) { clearTimeout(leave); shut(true); next = under; again(); requestAnimationFrame(() => reveal('leaving', 'other'));   /* a frame later: until then its clock stands where the page was left, and the motion would be over at once */ } });
 const noren = d.querySelector('.noren');
 if (noren && matchMedia('(hover: hover)').matches && motion.matches) {
 const pic = noren.querySelector('.r0'), up = $$('.cloth').map((a) => ({ a, t: 0, to: 0 }));   // t: 0 hanging, 1 lifted
