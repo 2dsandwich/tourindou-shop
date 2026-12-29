@@ -56,16 +56,20 @@ p, li, dd { text-wrap: pretty; }
 .side:has(.nw ~ .nw ~ .nw) .nw { white-space: normal; }
 .side:has(.nw ~ .nw ~ .nw) .nw::after { content: "\200B"; }
 p.side { margin-bottom: 20px; font-size: 15px; }
+:lang(en) p.side { display: none; }   /* beside the text in Japanese; above it, only one more label */
+article > header.wrap { margin-bottom: 32px; }
+@media (max-width: 1023.98px) { :lang(en) article > header.wrap { margin-top: 32px; } }
 .side a { text-decoration: none; }
 @media (min-width: 1024px) {
   .inner { --edge: max(var(--gutter), 50vw - 580px); display: grid; align-content: start; overflow-x: clip; padding-top: calc(var(--top) + 32px);
     grid-template-columns: minmax(var(--gutter), 1fr) 128px minmax(0, 1032px) minmax(var(--gutter), 1fr); }
   .inner > * { grid-column: 3; min-width: 0; }
   .inner .wrap { width: 100%; }
-  .inner > .side { grid-area: 1 / 2 / span 40; position: sticky; top: calc(var(--head) + 56px); align-self: start; justify-self: start; width: auto; margin: 0; padding-right: 16px; }
-  :lang(ja) .inner > .side { writing-mode: vertical-rl; padding: 0; font-size: 32px; letter-spacing: .06em; line-height: 1.2; max-height: calc(100vh - var(--head) - 72px); }   /* a title too long for the window takes a second column */
-  :lang(en) h1.side { padding-right: 8px; font-size: 28px; }
-  :lang(en) .inner { grid-template-columns: minmax(var(--gutter), 1fr) 176px minmax(0, 984px) minmax(var(--gutter), 1fr); }
+  :lang(ja) .inner > .side { grid-area: 1 / 2 / span 40; position: sticky; top: calc(var(--head) + 56px); align-self: start; justify-self: start; width: auto; margin: 0; writing-mode: vertical-rl; font-size: 32px; letter-spacing: .06em; line-height: 1.2; max-height: calc(100vh - var(--head) - 72px); }   /* a title too long for the window takes a second column */
+  /* English lies above the text, never on its side, and needs no column of its own (たねや, 鈴懸, 山本山 and 8 more) */
+  :lang(en) .inner { grid-template-columns: minmax(var(--gutter), 1fr) 0 minmax(0, 1160px) minmax(var(--gutter), 1fr); }
+  :lang(en) .inner > h1.side { width: auto; margin: 0 0 56px; font-size: 32px; }
+  :where(:lang(en) .inner, :lang(en) .product) h2 { font-size: 24px; }
   .inner .wide { width: calc(100% + var(--edge)); max-width: none; }
 }
 
@@ -206,7 +210,7 @@ html:has(.menu[open]) { overflow: hidden; }
 .band .btn { margin-top: 24px; }
 
 /* Photo one side, text the other */
-.story { display: grid; gap: 24px var(--gap); }
+.story { display: grid; gap: 24px 40px; }
 .story img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .main .story h2 { margin-bottom: 16px; }
 .story .btn { margin-top: 28px; }
@@ -270,6 +274,7 @@ html:has(.menu[open]) { overflow: hidden; }
 .kind { grid-column: 1 / -1; }
 .one-kind > .off { order: 1; }   /* out of season: last */
 .kind h2 { font-size: 20px; }
+:lang(en) .inner :is(.kind, .split) > h2 { font-size: 24px; }
 .kind:not(:first-child) { margin-top: 32px; border-top: 1px solid var(--rule); padding-top: 24px; }
 @media (min-width: 1024px) {
   .cards.cards { grid-template-columns: repeat(3, 1fr); gap: 48px var(--gap); }
@@ -405,6 +410,7 @@ dt { color: var(--grey); }
   .shop { grid-template: auto auto 1fr / 7fr 5fr; gap: 0 48px; padding-block: 48px; }
   .shop > img { grid-row: 1 / 4; }
   .shop > h3 { margin-bottom: 20px; }
+  .shop .map summary { margin-top: 20px; }
 }
 
 /* Texts */
@@ -457,7 +463,7 @@ dt { color: var(--grey); }
 .job p + :is(p, ul, ol, dl, .two, .weeks, .clock), .job :is(ul, dl, .clock) + :is(p, ul, .two) { margin-top: 12px; }
 .job .end { margin-block: 32px 40px; }
 .two, .three, .flow, .talks { display: grid; gap: 32px 56px; }
-.pair { margin-top: 24px; }
+.pair, .job p + .pair { margin-top: 32px; }
 .pair img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 20px; }
 .dots li { padding-left: 1em; text-indent: -1em; }
 .dots li::before { content: "・"; }
@@ -483,6 +489,8 @@ dt { color: var(--grey); }
 .in-fold { padding: 4px 0 28px; }
 .in-fold > p, .in-fold > ul { max-width: 46em; }
 .in-fold h4 { margin-bottom: 8px; }
+/* An em holds two Latin letters: about 75 to a line */
+:lang(en) :is(.prose > p, .job > p, p.one, p.intro:not(.wrap), .intro > *, .faq p, .in-fold > :is(p, ul), .doc dd), :lang(en) .inner .split > :last-child, :lang(en) .home .split > div > p { max-width: 34em; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .tags li { padding: 2px 12px; border: 1px solid var(--rule); font-size: 15px; }
 .weeks { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -540,6 +548,8 @@ dt { color: var(--grey); }
 .typed { font-family: var(--field); word-break: normal; overflow-wrap: anywhere; }
 .online .main section { margin-top: 56px; }
 .online .main h2:not(:where(.card h2)) { margin-bottom: 16px; font-size: 20px; }
+.online .main .guide { margin-top: var(--section); }
+.online .main .guide h2 { font-size: 24px; }
 .narrow > *, .online form { max-width: 640px; }
 .online form > * + *, .online [data-step] > * + *, .narrow > * + * { margin-top: 24px; }
 .online form h2, .online form [data-step] > h2 { margin-top: 48px; }
@@ -642,7 +652,8 @@ details.sum summary { position: relative; padding-right: 32px; display: flex; fl
 .review .sums { max-width: 320px; margin: 12px 0 0 auto; }
 @media (max-width: 599.98px) { .review .sums { max-width: none; } }
 .review + *, .facts + .review { margin-top: 32px; }
-.bare :is(.nav, .util, .menu, .foot-shops, .social, .foot-links li:not(:has([href*="/rights/"], [href*="_law/"], [href*="/contactus/"]))) { display: none; }
+.bare .masthead :is(.nav, .util, .menu) { visibility: hidden; opacity: 0; }   /* not display: they fade */
+.bare :is(.foot-shops, .social, .foot-links li:not(:has([href*="/rights/"], [href*="_law/"], [href*="/contactus/"]))) { display: none; }
 
 .added { position: absolute; top: 100%; right: 0; display: flex; align-items: center; gap: 12px 20px; width: min(560px, 100%); padding: 16px 16px 16px 24px; border: 1px solid var(--rule); background: #fff; color: var(--ink); font-size: 15px; line-height: 1.6; }
 .added.gone { visibility: hidden; opacity: 0; }
@@ -705,18 +716,36 @@ input::-webkit-search-cancel-button { appearance: none; }
   .main, .footer { transition: opacity .18s ease-out; }
   .top-link { transition: opacity var(--t), visibility var(--t), border-color var(--t); }
   .loading :is(.main, .footer) { opacity: 0; transition: none; }
+  /* Until the page fades in, the header stays as the last page left it: its size, and the line under the same name (data-at) */
+  .loading .masthead, .loading .masthead *, .loading .masthead ::before, .loading .masthead ::after { transition: none; }
+  .loading .nav > ul > li:not(:hover) > [aria-current]::after, .leaving .nav:is(:hover, :focus-within) > ul > li:not(:hover, :focus-within) > [aria-current]::after { opacity: 0; }
+  .loading[data-at="1"] .nav > ul > li:nth-child(1) > a::after,
+  .loading[data-at="2"] .nav > ul > li:nth-child(2) > a::after,
+  .loading[data-at="3"] .nav > ul > li:nth-child(3) > a::after,
+  .loading[data-at="4"] .nav > ul > li:nth-child(4) > a::after,
+  .loading[data-at="5"] .nav > ul > li:nth-child(5) > a::after,
+  .loading[data-at="6"] .nav > ul > li:nth-child(6) > a::after { opacity: 1; }
   .menu.shutting nav { opacity: 0; }
   .menu summary span::before, .menu summary span::after { transition: top var(--t), bottom var(--t), transform var(--t); }
-  .leaving :is(.main, .footer, .menu nav, .drop.drop, .top-link) { opacity: 0; transition: opacity .12s ease-out; }
+  .leaving :is(.main, .footer, .menu nav, .drop.drop, .top-link, .added) { opacity: 0; transition: opacity .12s ease-out; }
   .menu[open] nav { animation: in var(--t); transition: opacity var(--t); }
   /* The header is one sheet: ground, panel, text, crest and line start, move and end together. Text colour changes on one element
      in each chain only: Safari adds a child's colour transition to its parent's, and the text comes last. */
   .masthead { transition: height var(--t), background-color var(--t); }
+  .nav, .util, .menu { transition: opacity var(--t), visibility var(--t); }
   .mark, .nav > ul > li > a, .util > *, .menu summary { transition: color var(--t), opacity var(--t), padding var(--t), margin var(--t); }
   .mark img { transition: width var(--t), filter var(--t); }
   .util span { transition: max-width var(--t), margin var(--t), opacity var(--t); }
   .drop { transition: opacity var(--t), visibility var(--t); }
+  /* A new page does not know what the mouse is over until it moves, so hover effects end with the old page */
+  .leaving .nav li:hover > a > svg, .leaving .util a:hover svg { transform: none; }
+  .leaving .util a:hover { color: inherit; }
+  .leaving .mark:hover { opacity: 1; }
+  .loading:not([data-at=x], [data-at='']) .bare .masthead :is(.nav, .util, .menu) { visibility: visible; opacity: 1; }
+  .loading[data-at=x] .masthead :is(.nav, .util, .menu), .other .masthead :is(.nav, .util, .menu) { opacity: 0; }
   .nav svg, .nav > ul > li > a::after { transition: transform var(--t), opacity var(--t); }
+  /* what the header still has to do is done by the time the page goes */
+  .leaving .masthead, .leaving .masthead *, .leaving .masthead ::before, .leaving .masthead ::after { transition-duration: .12s; }
   .hero li.on { animation: in 1.8s cubic-bezier(.4, 0, .3, 1); }
   .hero li:is(.on, .was) img { animation: settle 9s cubic-bezier(.2, .5, .3, 1); }
   .loading .hero li.on, .loading .hero img { animation: none; }

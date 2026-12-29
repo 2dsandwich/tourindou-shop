@@ -32,17 +32,41 @@
   if (list) { pick(); addEventListener('hashchange', () => smoothly(() => pick(true))); }
 
   const place = (hash) => { try { return d.getElementById(decodeURIComponent(hash.slice(1))); } catch { return null; } };
+  // Same page in the other language: the reader keeps the place. Both are built alike, so the block at the top there is the one at the top here
+  const parts = () => $$('.main :is(section, article, li, h2, h3, p, img, tr, dt, dd, details):not(.side)').filter((x) => x.getClientRects().length);
+  const top = (x) => x.getBoundingClientRect().top;
+  const bare = (url) => url.split(/[?#]/)[0].replace(/index\.html$/, '');
+  const twin = bare(d.querySelector('a[hreflang]').href);
+  const mark = () => {
+    const all = parts(), i = all.findIndex((x) => top(x) >= 0);
+    try { sessionStorage.setItem('tourindou-place', JSON.stringify([twin, scrollY > 16 ? i : -1, i < 0 ? 0 : top(all[i])])); } catch { /* keeps nothing: starts at the top */ }
+  };
+  const land = () => {
+    let spot; try { spot = JSON.parse(sessionStorage.getItem('tourindou-place')); sessionStorage.removeItem('tourindou-place'); } catch { /* as above */ }
+    const x = spot?.[0] === bare(location.href) && parts()[spot[1]];
+    if (x) scrollTo({ top: scrollY + top(x) - spot[2], behavior: 'instant' });
+    else if (location.hash) place(location.hash)?.scrollIntoView();
+  };
   // Page fade-in: <main> stays hidden (.loading, set in <head>) until the fonts and every photo in view (or not lazy)
-  // have loaded. The <head> script shows it after 4 s in any case. A prerendered page waits until it is shown.
-  const shown = (fn) => (d.prerendering ? d.addEventListener('prerenderingchange', fn, { once: true }) : fn());
+  // have loaded, 4 s at most. A prerendered page waits until it is shown.
   const inView = (i) => { if (i.closest('.hero li:not(.on)')) return false; const b = i.getBoundingClientRect(); return b.top < innerHeight && b.bottom > 0; };
-  if (location.hash) place(location.hash)?.scrollIntoView();   // go there first, so the photos in view are the right ones
-  const photos = $$('.main img').filter((i) => i.loading !== 'lazy' || inView(i));
-  photos.forEach((i) => { i.loading = 'eager'; });       // a lazy one scrolled out of view would never finish
   // offsetWidth makes the browser ask for the fonts. Each font is asked in turn: in Safari fonts.ready may never come
   const fonts = (async () => { do { d.body.offsetWidth; await new Promise((r) => setTimeout(r, 40)); } while ([...d.fonts].some((f) => f.status === 'loading')); })();
-  Promise.all([fonts, ...photos.map((i) => i.decode().catch(() => {}))]).then(() => shown(() => requestAnimationFrame(() => root.classList.remove('loading'))))
+  clearTimeout(giveUp);                                                    // <head>'s own 4 s, for when this file never comes. Left running, it would go off in a page kept for the back button
+  const ready = () => {
+    land();                                                                // go there first, so the photos in view are the right ones
+    const photos = $$('.main img').filter((i) => i.loading !== 'lazy' || inView(i));
+    photos.forEach((i) => { i.loading = 'eager'; });                       // a lazy one scrolled out of view would never finish
+    return Promise.race([Promise.all([fonts, ...photos.map((i) => i.decode().catch(() => {}))]), new Promise((r) => setTimeout(r, 4000))]);
+  };
+  // The header starts as the last page left it (asLeft, in <head>) and goes to this page's own state as the page fades in.
+  const reveal = (...more) => { d.body.offsetWidth; root.classList.remove('loading', ...more); moved(); };
+  // The page was made ready earlier (prerendered, or kept for the back button): look again how the last one left things
+  const again = () => { root.classList.add('loading'); asLeft(); kept = ''; };
+  const start = () => ready().then(() => requestAnimationFrame(() => reveal()))
     .then(() => $$('[data-in] img, .hero img').forEach((i) => { i.loading = 'eager'; }));   // so a tab never shows an empty photo
+  // A prerendered page fetches its photos now, but cannot decode them before it is shown
+  if (d.prerendering) { ready(); d.addEventListener('prerenderingchange', () => { again(); start(); }, { once: true }); } else start();
   addEventListener('scroll', () => $$('.rail img').forEach((i) => { i.loading = 'eager'; }), { once: true, passive: true });
 
   // The header's labels shrink from their own width, so they start moving when the header does
@@ -55,16 +79,23 @@
     if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
     if (list && a.dataset.cat) { e.preventDefault(); location.hash = a.dataset.cat; return; }
     if (a.href === location.href.split('#')[0]) { e.preventDefault(); shut(); scrollTo({ top: 0, behavior: motion.matches ? 'smooth' : 'auto' }); return; }   // already on this page
+    if (a.hreflang) mark();
     if (!motion.matches) return;
     const spot = a.hash && a.pathname === location.pathname && !d.body.matches('.bare') && !a.matches('.skip') && place(a.hash);
     if (spot) { e.preventDefault(); history.pushState(null, '', a.hash); spot.scrollIntoView({ behavior: 'smooth' }); spot.tabIndex = -1; spot.focus({ preventScroll: true }); return; }
     if (!/^(https?|file):$/.test(a.protocol) || a.origin !== location.origin || (a.hash && a.pathname === location.pathname)) return;
     e.preventDefault();
     clearTimeout(leave);
-    if (root.classList.contains('leaving')) { location.href = a.href; return; }
-    root.classList.add('leaving');
     // If the next page never arrives (stopped, offline), this one comes back after 3 s.
-    leave = setTimeout(() => { location.href = a.href; leave = setTimeout(() => root.classList.remove('leaving'), 3000); }, 120);
+    const go = () => { location.href = a.href; leave = setTimeout(() => { root.classList.remove('leaving', 'other'); shut(true); next = under; moved(); }, 3000); };
+    // The line goes to the name clicked. Other words, or none at the checkout: they fade out with the page
+    const li = a.closest('.nav > ul > li'), other = a.hreflang || /\/checkout\/(index\.html)?$/.test(a.pathname);
+    root.classList.toggle('other', !!other);
+    next = li ? names.indexOf(li) + 1 : other ? 'x' : under; keep(next);
+    if (root.classList.contains('leaving')) return go();
+    root.classList.add('leaving');
+    if (menu.open) menu.classList.add('shutting');
+    leave = setTimeout(go, 120);
   });
   // What folds open does so gradually
   d.addEventListener('click', (e) => {
@@ -94,7 +125,14 @@
 
   // Header low and white once the page has moved; the way back to the top after a screenful
   // two thresholds for .scrolled, so it cannot flicker
-  const moved = () => { root.classList.toggle('scrolled', scrollY > (root.classList.contains('scrolled') ? 4 : 16)); root.classList.toggle('far', scrollY > innerHeight); };
+  const names = $$('.nav > ul > li'), under = d.body.matches('.bare') ? 'x' : names.findIndex((li) => li.querySelector(':scope > [aria-current]')) + 1;
+  let next = under, kept = '';                                                           // 's' when low, the number of the underlined name (x: no names, at the checkout), the language
+  const keep = (n) => { const k = `${root.classList.contains('scrolled') ? 's' : ''}${n}${root.lang}`; if (k !== kept) try { sessionStorage.setItem('tourindou-head', kept = k); } catch { /* keeps nothing: the next header starts large */ } };
+  const moved = () => {
+    if (motion.matches && root.classList.contains('loading')) return;
+    root.classList.toggle('scrolled', scrollY > (root.classList.contains('scrolled') ? 4 : 16)); root.classList.toggle('far', scrollY > innerHeight);
+    keep(next);
+  };
   addEventListener('scroll', moved, { passive: true }); moved();
   d.querySelector('.top-link').addEventListener('click', (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: motion.matches ? 'smooth' : 'auto' }); });
   // Esc closes the menu under 桃林堂の和菓子 until the pointer or focus has left it
@@ -124,7 +162,7 @@
     const play = (v) => { on = v; clearTimeout(timer); if (v) timer = setTimeout(next, 7000); pause.classList.toggle('off', !v); pause.setAttribute('aria-label', words[+!v]); };
     dots.forEach((b, i) => b.addEventListener('click', () => { play(false); if (i !== at) smoothly(() => show(i, true)); }));
     pause.addEventListener('click', () => play(!on));
-    d.querySelector('.hero-nav').hidden = false; shown(() => play(on));
+    d.querySelector('.hero-nav').hidden = false; if (d.prerendering) d.addEventListener('prerenderingchange', () => play(on), { once: true }); else play(on);
   }
 
   // The sliding row: arrows go one screenful of cards
@@ -143,7 +181,7 @@
     }));
     $$('.main img').filter((i) => !i.closest('.hero, .noren, .rail, [data-in]') && i.getBoundingClientRect().top > innerHeight).forEach((i) => { i.classList.add('soon'); eye.observe(i); });
   }
-  addEventListener('pageshow', (e) => { if (e.persisted) { clearTimeout(leave); root.classList.remove('leaving'); shut(true); } });
+  addEventListener('pageshow', (e) => { if (e.persisted) { clearTimeout(leave); shut(true); next = under; again(); requestAnimationFrame(() => reveal('leaving', 'other'));   /* a frame later: until then its clock stands where the page was left, and the motion would be over at once */ } });
 
   // Noren: under the mouse, a cloth's lower right corner curls up. The picture is redrawn in thin strips parallel to
   // the fold, bent round a roll of radius R (canvas 2D, since a page opened as a file may not use WebGL textures).

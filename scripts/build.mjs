@@ -162,7 +162,7 @@ ${desc ? `<meta name="description" content="${esc(plain(desc))}">\n` : ''}${SITE
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="${up}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
 <link rel="stylesheet" href="${up}style.css?v=${version}">
-<script>(c=>{c.add('loading');setTimeout(()=>c.remove('loading'),4000)})(document.documentElement.classList)</script>
+<script>((e,c)=>{c.add('loading');window.giveUp=setTimeout(()=>c.remove('loading'),4000);(window.asLeft=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let h='';try{h=sessionStorage.getItem('tourindou-head')||''}catch{}c.toggle('scrolled',h[0]==='s');e.dataset.at=h&&(h.endsWith(e.lang)?h.slice(-3,-2):'x')})();document.addEventListener('prerenderingchange',asLeft)})(document.documentElement,document.documentElement.classList)</script>
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 <script src="${up}shop.js?v=${version}" defer></script>${SITE ? '' : `<script src="${up}${base}catalog.js?v=${version}" defer></script><script src="${up}order.js?v=${version}" defer></script>`}<script src="${up}site.js?v=${version}" defer></script>
 </head>

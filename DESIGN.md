@@ -10,6 +10,8 @@ Measured at 1440×900 on 27 December 2026 (type, columns, header, hero, grid, fr
 | Body | 16px mincho, line-height 2 (1.7 in English) | 一保堂 16/2.0, 亀屋良長 16/2.0 |
 | Header | crest (72px) and 16px mincho nav at the left, signs at the right, 96px, clear over the opening photo. Scrolled: white, 72px, crest 56px, signs only | とらや: 96px clear over the photo, white and low once scrolled |
 | Name | the shop's own brush lettering 桃林堂, `assets/logo.svg` (traced from the owner's picture), beside the crest below 1024px, in both languages. Wide header and footer: crest only | the owner's choice |
+| English titles | above the text at every width, 32px, 56px below; no column at the left. Japanese stays upright at the left | 19 of 27 sites looked at on 29 December 2026 (たねや, 鈴懸, 虎屋, 民藝館, 資生堂ギャラリー); none sets the only title on its side |
+| Page change | the header starts as the last page left it and moves to its own state as the page fades in; the other language opens at the same place | the owner's choice |
 | Hero | three photos of one sweet each, 100svh at every size, only the name on them; 7 s apart, 1.8 s fade, pause button | とらや full screen, no words; HIGASHIYA 2 s fades; 亀屋良長 rotates |
 | Vertical text | the greeting, sweet names on the opening photos, noren, shop names | 両口屋是清 and 鈴懸 set it alone in white space |
 | Noren | category navigation on the home page, 3D render (`noren/`, `./render.sh`) in the indigo and 隷書 lettering of the shop's own noren (山本駅前店 photo): joined top with the crest whole, slits below. A cloth curls up under the mouse | 鈴懸, 鍵善 and 塩瀬 all lead with theirs |

@@ -36,7 +36,7 @@ export function recruit({ jobs, L, say, dl, img }) {
   const who = part.interview.blocks.find((b) => b.p), talks = part.interview.blocks.filter((b) => b.qa).flatMap((b) => b.qa);
 
   return `${section('openings', `<h3>${top.h}</h3><p>${say(headline.p)}</p>
-<dl class="figures">${[[w('時給', 'Pay'), w('1,231円から', 'From ¥1,231 an hour')], [w('入社当初の勤務時間', 'Hours at first'), '9:00～13:00'], [w('入社当初の勤務日数', 'Days at first'), w('週2～3日', '2 to 3 a week')], ...table.map((r) => r.map(say))].map(figure).join('')}</dl>
+<dl class="figures">${[[w('時給', 'Pay'), w('1,231円から', 'From ¥1,231 an hour')], [w('入社当初の勤務時間', 'Hours at first'), w('9:00～13:00', '9:00 to 13:00')], [w('入社当初の勤務日数', 'Days at first'), w('週2～3日', '2 to 3 a week')], ...table.map((r) => r.map(say))].map(figure).join('')}</dl>
 <div class="two"><div>${intro.map(block).join('')}</div><div>${block(points)}</div></div>
 <p class="end"><a class="btn primary" href="#apply">${say(part.apply.h)}</a></p>
 <div class="terms">${[
