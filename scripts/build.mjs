@@ -169,7 +169,7 @@ ${desc ? `<meta name="description" content="${esc(plain(desc))}">\n` : ''}${SITE
 <body${cls ? ` class="${cls}"` : ''}>
 <a class="skip" href="#main">${ui.skip}</a>
 <header class="masthead">
-<a class="mark" href="${url('/')}" aria-label="${esc(name)}"><img src="${up}emblem.svg" alt="" width="892" height="646"><span lang="ja"><small>風土菓</small> 桃林堂</span>${L ? '<b>Tourindou</b>' : ''}</a>
+<a class="mark" href="${url('/')}" aria-label="${esc(name)}"><img src="${up}emblem.svg" alt="" width="892" height="646"><span><img src="${up}logo.svg" alt="" width="2301" height="498"></span></a>
 <nav class="nav"><ul>${links.replace(/<li><a [^>]*>[^<]*<\/a><\/li>$/, '').replace(/<a (.*?)<\/a><\/li>/, `<a data-cat="all" $1<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5"/></svg></a>${mega}</li>`)}</ul></nav>
 <p class="util"><a class="find" href="${url('/search/')}" title="${ui.search}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${SEARCH}"/></svg><span>${ui.search}</span></a>${other}<a class="cart" href="${SITE ? `${ORDER}?user=${USER}&amp;rm=html&amp;rmode=1&amp;smode=ip` : url('/cart/')}" aria-label="${ui.cart}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${CART}"/></svg><span>${ui.cart_short}</span><b hidden></b></a></p>
 <details class="menu"><summary aria-label="${ui.menu}" data-close="${ui.close}"><span></span></summary>
@@ -179,7 +179,7 @@ ${desc ? `<meta name="description" content="${esc(plain(desc))}">\n` : ''}${SITE
 ${side}${html}
 </main>
 <footer class="footer"><div class="wrap">
-<div class="foot-name"><p lang="ja"><img src="${up}emblem.svg" alt="" width="892" height="646">風土菓 桃林堂</p></div>
+<div class="foot-name"><img src="${up}emblem.svg" alt="" width="892" height="646"></div>
 <ul class="foot-shops">${site.regions.flatMap((r) => r.shops).map((s) => `<li><a href="${url(`/shoplist/#${s.id}`)}">${n(s)}</a> ${tel(s.tel)}</li>`).join('')}</ul>
 <ul class="foot-links">${foot.map(([p, l]) => `<li><a href="${url(p)}"><span>${l}</span></a></li>`).join('')}</ul>
 <ul class="social">${Object.entries(site.social).map(([k, v]) => `<li><a href="${v}" aria-label="${k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[k]}"/></svg></a></li>`).join('')}</ul>

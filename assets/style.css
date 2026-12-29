@@ -73,12 +73,10 @@ p.side { margin-bottom: 20px; font-size: 15px; }
 .masthead { --bar: var(--top); position: fixed; inset: 0 0 auto; z-index: 5; display: flex; align-items: center; gap: 12px; height: var(--bar); padding-inline: var(--gutter); }
 .scrolled .masthead { --bar: var(--head); }
 .scrolled .masthead, .masthead:has(.menu[open]:not(.shutting)), .masthead:not(.shut):has(li:hover > .drop, a:focus-visible + .drop, .drop :focus-visible) { background: #fff; }
-.mark { display: flex; align-items: center; gap: 12px; margin-right: auto; font: 22px/1 var(--mincho); letter-spacing: .12em; text-decoration: none; white-space: nowrap; }
+.mark { display: flex; align-items: center; gap: 12px; margin-right: auto; text-decoration: none; }
 .mark:hover { color: inherit; }
 .mark img { width: 42px; }
-.mark small { font-size: 14px; letter-spacing: .1em; }
-.mark b { display: none; }
-@media (max-width: 1023.98px) { :lang(en) .mark b { display: inline; } :lang(en) .mark b { font: 20px/1 var(--mincho); } :lang(en) .mark > span { display: none; } }
+.mark span img { width: 104px; }   /* 桃林堂 alone: 風土菓 would be too small to read here */
 .nav { display: none; }
 .util { display: flex; align-items: center; gap: 4px; }
 .util a, .cart { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; height: 44px; padding: 0; background: none; border: 0; font: 15px/1 var(--mincho); text-decoration: none; white-space: nowrap; cursor: pointer; }
@@ -106,7 +104,7 @@ p.side { margin-bottom: 20px; font-size: 15px; }
 .menu [hreflang] { display: flex; align-items: center; gap: 8px; }
 .menu [hreflang] svg { width: 18px; fill: currentColor; }
 html:has(.menu[open]) { overflow: hidden; }
-@media (max-width: 379.98px) { :lang(en) .mark b { letter-spacing: 0; } :lang(en) .hero li span { bottom: 80px; } .mark small { display: none; } .mark { font-size: 20px; gap: 8px; } }
+@media (max-width: 379.98px) { :lang(en) .hero li span { bottom: 80px; } .mark { gap: 8px; } }
 @media (min-width: 1024px) {
   .masthead { gap: clamp(16px, 3vw - 8px, 44px); }
   .mark, .util { flex: none; }
@@ -114,7 +112,6 @@ html:has(.menu[open]) { overflow: hidden; }
   .mark img { width: 72px; }
   .scrolled .mark img { width: 56px; }
   .mark span, .menu { display: none; }
-  .mark b { display: inline; font: 20px/1 var(--mincho); letter-spacing: .02em; }
   .nav { display: block; height: 100%; margin-right: auto; }
   .nav > ul { display: flex; gap: clamp(12px, 3.4vw - 23px, 34px); height: 100%; }
   .nav > ul > li { display: flex; }
@@ -645,8 +642,6 @@ details.sum summary { position: relative; padding-right: 32px; display: flex; fl
 .review .sums { max-width: 320px; margin: 12px 0 0 auto; }
 @media (max-width: 599.98px) { .review .sums { max-width: none; } }
 .review + *, .facts + .review { margin-top: 32px; }
-.bare .mark span { display: inline; }
-:lang(en) .bare .mark span, :lang(en).bare .mark span { display: none; }
 .bare :is(.nav, .util, .menu, .foot-shops, .social, .foot-links li:not(:has([href*="/rights/"], [href*="_law/"], [href*="/contactus/"]))) { display: none; }
 
 .added { position: absolute; top: 100%; right: 0; display: flex; align-items: center; gap: 12px 20px; width: min(560px, 100%); padding: 16px 16px 16px 24px; border: 1px solid var(--rule); background: #fff; color: var(--ink); font-size: 15px; line-height: 1.6; }
@@ -668,8 +663,7 @@ input::-webkit-search-cancel-button { appearance: none; }
 /* Footer */
 .footer { background: #EFEFED; font-size: 15px; line-height: 1.7; }
 .footer .wrap { display: grid; align-items: start; gap: 28px; padding-block: 56px 32px; }
-.foot-name { font: 20px/1.6 var(--mincho); letter-spacing: .1em; }
-.foot-name img { width: 96px; margin-bottom: 12px; }
+.foot-name img { width: 96px; }
 .footer a { text-decoration-color: transparent; }
 .foot-shops li { display: grid; grid-template-columns: minmax(9em, max-content) auto; justify-content: start; justify-items: start; align-items: baseline; column-gap: .244em; }
 :lang(en) .foot-shops li { grid-template-columns: minmax(11.5em, max-content) auto; }
