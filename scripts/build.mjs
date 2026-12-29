@@ -60,26 +60,40 @@ const plain = (s) => s.replace(/<br>/g, ' ').replace(/<[^>]+>/g, '');
 // ---- photos: every one used gets AVIF at up to three widths and at its own (1414 at most). A photo of the opening slides is made once more for them, larger and finer
 const used = new Map(), run = promisify(execFile);
 function photo(f, slide) {
-  const key = slide ? `${f} slide` : f;
+  const key = slide ? `${f} ${slide}` : f;
   if (!used.has(key)) {
     const graded = `graded/${f.replace(/\.\w+$/, '')}.jpg`, file = f.startsWith('noren/') ? f : existsSync(graded) ? graded : `photos/${f}`;   // scripts/photos.py
     const out = execFileSync('sips', ['-g', 'pixelWidth', '-g', 'pixelHeight', file], { encoding: 'utf8' });
     const [w, h] = [...out.matchAll(/pixel\w+: (\d+)/g)].map((m) => +m[1]);
-    const even = (x) => 2 * Math.round(x / 2);              // sips AVIFs with an odd side draw blank in Chrome
+    const even = (x) => 2 * Math.round(x / 2), tall = slide === 'tall';              // sips AVIFs with an odd side draw blank in Chrome
     const id = createHash('md5').update(readFileSync(file)).digest('hex').slice(0, 10), big = 2 * Math.floor(Math.min(w, slide ? 2360 : f === site.hero.img ? 1520 : file === f ? 2400 : 1414) / 2);
     const q = slide ? '92' : '62';   // smooth backdrops show blocks sooner
-    used.set(key, { file, id: id + (q === '62' ? '' : q), q, w, h, sizes: slide ? [big] : [...[600, 800, 1200].filter((x) => x * 1.1 < big), big], tall: (x) => even(x * h / w) });
+    // A phone held upright shows only the middle third of a slide: it gets that part, as sharp as before
+    const cut = tall && even(h * 2 / 3);
+    used.set(key, { file, cut, id: id + (q === '62' ? '' : q) + (tall ? 't' : ''), q, w, h, sizes: tall ? [even(big * cut / w)] : slide ? [big] : [...[600, 800, 1200].filter((x) => x * 1.1 < big), big], tall: (x) => even(x * h / (cut || w)) });
   }
   return used.get(key);
 }
 async function makePhotos() {
   mkdirSync('.cache', { recursive: true });
-  const jobs = [...used].flatMap(([f, p]) => p.sizes.map((w) => [p.file, `.cache/${p.id}-${w}.avif`, w, p.tall(w), p.q])).filter(([, o]) => !existsSync(o));
+  const jobs = [...used].flatMap(([f, p]) => p.sizes.map((w) => [p.file, `.cache/${p.id}-${w}.avif`, w, p.tall(w), p.q, p.cut && ['-c', String(p.h), String(p.cut)]])).filter(([, o]) => !existsSync(o));
   await Promise.all(Array.from({ length: Math.min(6, availableParallelism()) }, async () => {
-    for (let j; (j = jobs.pop());) await run('sips', ['-s', 'format', 'avif', '-s', 'formatOptions', j[4], '--resampleHeightWidth', String(j[3]), String(j[2]), j[0], '--out', j[1]]);
+    for (let j; (j = jobs.pop());) {
+      if (j[5]) { await run('sips', ['-s', 'format', 'png', ...j[5], j[0], '--out', `${j[1]}.png`]); j[0] = `${j[1]}.png`; }
+      await run('sips', ['-s', 'format', 'avif', '-s', 'formatOptions', j[4], '--resampleHeightWidth', String(j[3]), String(j[2]), j[0], '--out', j[1]]);
+      if (j[5]) rmSync(j[0]);
+    }
   }));
   mkdirSync('dist/img');
   for (const p of used.values()) for (const w of p.sizes) cpSync(`.cache/${p.id}-${w}.avif`, `dist/img/${p.id}-${w}.avif`);
+}
+
+// ---- fonts: the files a page needs are asked for together with its style sheet, not after it. In Chrome only: Safari then loads each one twice
+const faces = [...readFileSync('assets/fonts.css', 'utf8').matchAll(/url\((.*?)\).*?unicode-range:([^}]*)/g)].map((m) => [m[1], new Set(m[2].split(',').map((u) => String.fromCodePoint(parseInt(u.slice(2), 16))))]);
+function preload(html, up) {
+  const text = new Set(html.slice(html.indexOf('<body')).replace(/<(script|style|iframe|select)[^]*?<\/\1>|<(li|section|div)[^>]* hidden[^>]*>[^]*?<\/\2>|<\/summary>[^]*?<\/details>|<[^>]+>/g, ''));
+  const links = faces.filter(([, has]) => [...text].some((c) => c > ' ' && has.has(c))).map(([f]) => `<link rel="preload" href="${up}${f}" as="font" type="font/woff2" crossorigin>`).join('');
+  return links && `<script>"prerendering" in document&&document.head.insertAdjacentHTML('beforeend','${links}')</script>\n`;
 }
 
 // ---- one language
@@ -98,7 +112,10 @@ function build(lang) {
   const text = (s) => t(s).replace(/(?<![\d-])0\d{1,3}-\d{3,4}-\d{4}(?![^<]*<\/a>)/g, tel).replace(/href="(\/[^"]*)"/g, (m, p) => `href="${known.has(p) ? url(p) : `https://www.tourindou100.jp${p}`}"`);
   const img = (f, alt, sizes, { eager, slide, cls = '' } = {}) => {
     const p = photo(f, slide), src = (w) => `${up}img/${p.id}-${w}.avif`;
-    return `<img${cls ? ` class="${cls}"` : ''} src="${src(p.sizes.at(-1))}"${p.sizes[1] ? ` srcset="${p.sizes.map((w) => `${src(w)} ${w}w`).join(', ')}" sizes="${sizes}"` : ''} alt="${esc(alt)}" width="${p.w}" height="${p.h}"${eager ? '' : ' loading="lazy"'}>`;
+    const tag = `<img${cls ? ` class="${cls}"` : ''} src="${src(p.sizes.at(-1))}"${p.sizes[1] ? ` srcset="${p.sizes.map((w) => `${src(w)} ${w}w`).join(', ')}" sizes="${sizes}"` : ''} alt="${esc(alt)}" width="${p.w}" height="${p.h}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+    if (!slide) return tag;
+    const s = photo(f, 'tall');
+    return `<picture><source media="(max-aspect-ratio: 2/3)" srcset="${up}img/${s.id}-${s.sizes[0]}.avif">${tag}</picture>`;
   };
   const addr = (s) => s.addr[L].replace(/[\d丁目-]+$/, '<span class="nw">$&</span>');
   const tel = (no) => `<a href="tel:${no.replace(/-/g, '')}">${no}</a>`;
@@ -111,7 +128,7 @@ function build(lang) {
     return new Set(all).size > 1 ? ui.from.replace('{}', s) : s;
   };
   const cover = (p) => site.covers[p.slug] || p.imgs[0].img;
-  const card = (p, h = 'h3', sizes = '(min-width:1024px) 266px, 44vw', li = '', price = priceTag(p)) => `<li${li}${site.season[p.slug] ? ` data-season="${site.season[p.slug].join(' ')}"` : ''}><a class="card" href="${url(`/${p.slug}/`)}"><span class="pic">${img(cover(p), '', sizes)}</span>
+  const card = (p, h = 'h3', sizes = '(min-width:1024px) 266px, 44vw', li = '', price = priceTag(p), eager) => `<li${li}${site.season[p.slug] ? ` data-season="${site.season[p.slug].join(' ')}"` : ''}><a class="card" href="${url(`/${p.slug}/`)}"><span class="pic">${img(cover(p), '', sizes, { eager })}</span>
 <${h}><span>${t(p.title)}</span></${h}><p class="price">${price}</p>${codes[p.slug] ? '' : `<p class="limit">${ui.shoponly}</p>`}</a></li>`;
   const cards = (list, h) => `<ul class="cards">${list.map((p) => card(p, h)).join('\n')}</ul>`;
   const inOrder = (f) => site.order.map((s) => bySlug[s]).filter(f);
@@ -131,8 +148,9 @@ function build(lang) {
   // Every list page holds all the sweets and hides the ones outside its category.
   const kinds = MAIN.map((k) => [k, inOrder((p) => p.cats.includes(k) && (k !== 'assorted' || !p.cats.some((c) => c !== k && MAIN.includes(c))))]).filter(([, l]) => l.length);
   const own = (p, g) => p.cats.find((c) => MAIN.includes(c)) === g;   // 商品一覧 repeats a sweet under each of its kinds; the other lists show it once
+  const shown = (p, g, k) => k === 'all' || (own(p, g) && p.cats.includes(k));
   const twoPrices = (p) => { const one = priceTag(p), sets = p.items.filter((i) => i.buy), set = sets.length ? priceTag(p, sets) : one; return one === set ? one : `<span class="one">${one}</span><span class="set">${set}</span>`; };   // under お菓子の詰合せ, the price of its sets
-  const list = (k) => `${head(k === 'all' ? ui.wagashi : n(cats[k]))}<div class="wrap">${catRow(k)}<ul class="cards${k === 'all' ? '' : ' one-kind'}${k === 'assorted' ? ' sets' : ''}" data-list="${k}">${kinds.map(([g, l]) => `<li class="kind" data-in="all"${k === 'all' ? '' : ' hidden'}><h2>${n(cats[g])}</h2></li>${l.map((p) => card(p, 'h3', '(min-width:1024px) 340px, 44vw', ` data-in="all${own(p, g) ? ` ${p.cats.join(' ')}` : ''}"${k === 'all' || (own(p, g) && p.cats.includes(k)) ? '' : ' hidden'}`, twoPrices(p))).join('\n')}`).join('\n')}</ul></div>${boxes(k)}`;
+  const list = (k) => { let seen = 0; return `${head(k === 'all' ? ui.wagashi : n(cats[k]))}<div class="wrap">${catRow(k)}<ul class="cards${k === 'all' ? '' : ' one-kind'}${k === 'assorted' ? ' sets' : ''}" data-list="${k}">${kinds.map(([g, l]) => `<li class="kind" data-in="all"${k === 'all' ? '' : ' hidden'}><h2>${n(cats[g])}</h2></li>${l.map((p) => card(p, 'h3', '(min-width:1024px) 340px, 44vw', ` data-in="all${own(p, g) ? ` ${p.cats.join(' ')}` : ''}"${shown(p, g, k) ? '' : ' hidden'}`, twoPrices(p), shown(p, g, k) && seen++ < 4)).join('\n')}`).join('\n')}</ul></div>${boxes(k)}`; };   // the first four photos are on the first screen
   const more = (p, label) => `<a class="btn" href="${url(p)}">${label}</a>`;
   const dl = (rows, cls = 'facts') => `<dl class="${cls}">${rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
 
@@ -162,7 +180,7 @@ ${desc ? `<meta name="description" content="${esc(plain(desc))}">\n` : ''}${SITE
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="${up}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
 <link rel="stylesheet" href="${up}style.css?v=${version}">
-<script>((e,c)=>{c.add('loading');window.giveUp=setTimeout(()=>c.remove('loading'),4000);(window.asLeft=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let h='';try{h=sessionStorage.getItem('tourindou-head')||''}catch{}c.toggle('scrolled',h[0]==='s');e.dataset.at=h&&(h.endsWith(e.lang)?h.slice(-3,-2):'x')})();document.addEventListener('prerenderingchange',asLeft)})(document.documentElement,document.documentElement.classList)</script>
+<script>((e,c)=>{c.add('loading');window.giveUp=setTimeout(()=>window.pageIn?pageIn():c.remove('loading'),4000);(window.asLeft=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let h='';try{h=sessionStorage.getItem('tourindou-head')||''}catch{}c.toggle('scrolled',h[0]==='s');e.dataset.at=h&&(h.endsWith(e.lang)?h.slice(-3,-2):'x')})();document.addEventListener('prerenderingchange',asLeft)})(document.documentElement,document.documentElement.classList)</script>
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 <script src="${up}shop.js?v=${version}" defer></script>${SITE ? '' : `<script src="${up}${base}catalog.js?v=${version}" defer></script><script src="${up}order.js?v=${version}" defer></script>`}<script src="${up}site.js?v=${version}" defer></script>
 </head>
@@ -189,7 +207,8 @@ ${side}${html}
 </body>
 </html>`;
       mkdirSync(`dist/${base}${path.slice(1)}`, { recursive: true });
-      writeFileSync(`dist/${base}${path.slice(1)}index.html`, tidy(addJaBreaks(names(oneLine(L ? doc.replace(/>[^<]+</g, (s) => s.replace(/(\w)'(?=\w|\s)/g, '$1’')) : doc)))));
+      const full = web ? doc.replace('<link rel="stylesheet"', () => `${preload(doc.replace(mega, ''), up)}<link rel="stylesheet"`) : doc;   // from a folder, a browser refuses to preload fonts
+      writeFileSync(`dist/${base}${path.slice(1)}index.html`, tidy(addJaBreaks(names(oneLine(L ? full.replace(/>[^<]+</g, (s) => s.replace(/(\w)'(?=\w|\s)/g, '$1’')) : full)))));
     });
   }
   const head = (title) => `<h1 class="side">${title}</h1>`;

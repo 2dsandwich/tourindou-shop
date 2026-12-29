@@ -12,6 +12,7 @@ A new look for the website of 風土菓 桃林堂, a wagashi house in Yao, Osaka
 
 - Check, with the same `SITE` or `ROOT`: `python3 scripts/check.py`
 - News: a text file in `お知らせ/` (see `お知らせ/書き方.md`), then open `更新.command`. It makes `確認用/` to look at and `公開用/` to upload
+- Uploading: leave the old files in `img/` and `fonts/` on the server until the next upload. A page already open may still ask for them
 - Design rules: `DESIGN.md`
 
 The sample cart sends, charges and orders nothing.

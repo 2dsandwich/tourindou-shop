@@ -27,7 +27,7 @@ Measured at 1440×900 on 27 December 2026 (type, columns, header, hero, grid, fr
 | Order | three steps, header with the crest only, a review page that says the order is not placed yet | たねや (seven steps), 鶴屋吉信 |
 | Buttons | 1px outline, square | 塩瀬 オンラインショップへ, たねや |
 
-Colours: 白 #FFFFFF for every ground, #EFEFED for the footer and the order sum, 墨 #1D1B1A, 鼠 #66625F, 餡 #682A2B (the current shop site's own colour: current category, cart buttons, links on hover, focus), 罫 #D9D7D3. The noren alone is 藍 #322F62, like the real one.
+Colours: 白 #FFFFFF for every ground, #EFEFED for the footer and the order sum, 墨 #1D1B1A, 鼠 #66625F, 餡 #682A2B (the current shop site's own colour: current category, cart buttons, links on hover and focus, selected text, what is wrong in a form), 罫 #D9D7D3. The noren alone is 藍 #322F62, like the real one.
 Type: PT Serif (Latin, numerals) + Shippori Mincho, weight 400 everywhere, no second typeface but the noren's. The files in `assets/fonts` hold only the characters the site uses: after new text run build, `python3 scripts/fonts.py`, build. What visitors type is shown in the system mincho (`--field`). Sizes 14 (nothing smaller: many buyers are older), 15, 16, 18, 20, 24, 28, 32, 44.
 Corners: square everywhere. Grid gap 32px (12px phone).
 Photos: styled shots at 7:5 (their native ratio). White-backdrop shots sit on white with multiply. Packshots only in the product rows, whole, never enlarged. Two red backdrops never touch in a grid.
