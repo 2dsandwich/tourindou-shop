@@ -1,4 +1,4 @@
-/* Rules and their sources: DESIGN.md. One gutter, one grid gap, square corners, five greys and 藍. */
+/* Rules and their sources: DESIGN.md. One gutter, one grid gap, square corners, five greys and 餡. */
 :root {
   --ink: #1D1B1A; --grey: #66625F; --rule: #D9D7D3; --an: #682A2B;
   --mincho: "PT Serif", "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
@@ -10,7 +10,7 @@
 
 *, ::before, ::after { box-sizing: border-box; }
 * { margin: 0; padding: 0; }
-html { scroll-padding-top: calc(var(--head) + 24px); -webkit-text-size-adjust: 100%; }
+html { -webkit-tap-highlight-color: transparent; scroll-padding-top: calc(var(--head) + 24px); -webkit-text-size-adjust: 100%; }
 body { font: 400 16px/2 var(--mincho); color: var(--ink); background: #fff; word-break: keep-all; overflow-wrap: anywhere; line-break: strict; }
 :lang(en) body, body:lang(en) { line-height: 1.7; }
 img { display: block; max-width: 100%; height: auto; }
