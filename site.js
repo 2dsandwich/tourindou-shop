@@ -41,21 +41,34 @@ if (x) scrollTo({ top: scrollY + top(x) - spot[2], behavior: 'instant' });
 else if (location.hash) place(location.hash)?.scrollIntoView();
 };
 const inView = (i) => { if (i.closest('.hero li:not(.on)')) return false; const b = i.getBoundingClientRect(); return b.top < innerHeight && b.bottom > 0; };
-const fonts = (async () => { do { d.body.offsetWidth; await new Promise((r) => setTimeout(r, 40)); } while ([...d.fonts].some((f) => f.status === 'loading')); })();
-clearTimeout(giveUp);                                                    // <head>'s own 4 s, for when this file never comes. Left running, it would go off in a page kept for the back button
+const fonts = (async () => { for (let f; !f || f.length;) { d.body.offsetWidth; await new Promise((r) => setTimeout(r)); f = [...d.fonts].filter((x) => x.status === 'loading'); await Promise.all(f.map((x) => x.loaded.catch(() => {}))); } })();
 const ready = () => {
 land();                                                                // go there first, so the photos in view are the right ones
 const photos = $$('.main img').filter((i) => i.loading !== 'lazy' || inView(i));
 photos.forEach((i) => { i.loading = 'eager'; });                       // a lazy one scrolled out of view would never finish
 return Promise.race([Promise.all([fonts, ...photos.map((i) => i.decode().catch(() => {}))]), new Promise((r) => setTimeout(r, 4000))]);
 };
-const reveal = (...more) => { d.body.offsetWidth; root.classList.remove('loading', ...more); moved(); };
-const again = () => { root.classList.add('loading'); asLeft(); kept = ''; };
-const start = () => ready().then(() => requestAnimationFrame(() => reveal()))
-.then(() => $$('[data-in] img, .hero img').forEach((i) => { i.loading = 'eager'; }));   // so a tab never shows an empty photo
+const reveal = (...more) => { clearTimeout(giveUp); root.style.order = +!+root.style.order; d.body.offsetWidth; root.classList.remove('loading', ...more); moved(); };
+window.pageIn = () => reveal();                          // <head>'s 4 s bring the header along too
+const again = () => { clearTimeout(giveUp); root.classList.add('loading'); asLeft(); kept = ''; };
+const soon = (...more) => requestAnimationFrame(() => reveal(...more));
+const start = () => ready().then(() => soon())
+.then(() => $$('[data-in] img, .hero li:nth-child(2) img').forEach((i) => { i.loading = 'eager'; }))   // so a tab, or the next slide, never shows an empty photo
+.then(() => setTimeout(look, 300));
 if (d.prerendering) { ready(); d.addEventListener('prerenderingchange', () => { again(); start(); }, { once: true }); } else start();
 addEventListener('scroll', () => $$('.rail img').forEach((i) => { i.loading = 'eager'; }), { once: true, passive: true });
 fonts.then(() => $$('.util a:not(.find) span').forEach((s) => { if (s.scrollWidth) s.style.setProperty('--w', `${s.scrollWidth}px`); }));
+const near = new Set();
+const look = () => {
+if (navigator.connection?.saveData || !HTMLScriptElement.supports?.('speculationrules')) return;
+const watch = new IntersectionObserver((seen) => {
+const urls = [...new Set(seen.filter((x) => x.isIntersecting).map((x) => bare(x.target.href)))].filter((u) => !near.has(u)).slice(0, 12 - near.size);
+if (!urls.length) return;
+urls.forEach((u) => near.add(u));
+d.head.append(Object.assign(d.createElement('script'), { type: 'speculationrules', textContent: JSON.stringify({ prefetch: [{ urls, eagerness: 'immediate' }] }) }));
+});
+$$('a[href]').filter((a) => /^http/.test(a.protocol) && a.origin === location.origin && !a.target && bare(a.href) !== bare(location.href) && !/\/(cart|checkout)\//.test(a.pathname) && !a.closest('.drop') && !(list && a.dataset.cat)).forEach((a) => watch.observe(a));
+};
 let leave = 0;
 d.addEventListener('click', (e) => {
 const a = e.target.closest('a[href]');
@@ -73,6 +86,7 @@ const go = () => { location.href = a.href; leave = setTimeout(() => { root.class
 const li = a.closest('.nav > ul > li'), other = a.hreflang || /\/checkout\/(index\.html)?$/.test(a.pathname);
 root.classList.toggle('other', !!other);
 next = li ? names.indexOf(li) + 1 : other ? 'x' : under; keep(next);
+root.dataset.at = li ? next : under;
 if (root.classList.contains('leaving')) return go();
 root.classList.add('leaving');
 if (menu.open) menu.classList.add('shutting');
@@ -111,29 +125,45 @@ keep(next);
 };
 addEventListener('scroll', moved, { passive: true }); moved();
 d.querySelector('.top-link').addEventListener('click', (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: motion.matches ? 'smooth' : 'auto' }); });
-d.addEventListener('keydown', (e) => { if (e.key === 'Escape') head.classList.add('shut'); });
+d.addEventListener('keydown', (e) => { if (e.key === 'Escape' && names[0].matches(':hover, :has(:focus-visible)')) head.classList.add('shut'); });
+const first = names[0], is = first.classList; let rest, clicked = under === 1 && d.referrer.startsWith(location.origin);
+is.toggle('wait', clicked);
+first.addEventListener('pointerenter', (e) => {
+clearTimeout(rest);
+if (e.pointerType !== 'mouse') is.remove('wait');
+else if (!is.contains('held')) { is.add('wait'); if (!clicked) rest = setTimeout(() => is.remove('wait'), 120); }
+is.remove('held');
+});
+first.addEventListener('pointerleave', (e) => {
+clearTimeout(rest);
+if (e.pointerType === 'mouse' && !is.contains('wait') && !head.matches('.shut')) { is.add('held'); rest = setTimeout(() => is.remove('held'), 200); }
+is.remove('wait');
+});
+addEventListener('pointermove', () => { clicked = false; }, { once: true });   // comes after pointerenter
 ['pointerleave', 'focusout'].forEach((n) => head.querySelector('.nav li').addEventListener(n, () => head.classList.remove('shut')));
 const slides = $$('.hero li'), dots = $$('[data-slide]'), pause = d.querySelector('.pause');
 if (slides.length) {
-let at = 0, on = motion.matches, timer, turn;
+let at = 0, on = motion.matches, timer, turn, picked;
 const words = [pause.getAttribute('aria-label'), pause.dataset.play];
 const show = (i, picked) => {
 slides[i].style.animation = picked ? 'none' : '';                     // a picked photo cross-fades with smoothly, which cannot jump when picks overlap
 slides.forEach((s, k) => { s.className = k === i ? 'on' : k === at ? 'was' : ''; s.firstChild.tabIndex = k === i ? 0 : -1; });
 dots.forEach((b, k) => (k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
-at = i;
+at = i; load(i + 1);
 const tone = () => { root.dataset.tone = slides[i].dataset.tone; };
 clearTimeout(turn); if (picked || !motion.matches) tone(); else turn = setTimeout(tone, 700);
 };
+const load = (i) => { const p = slides[i % slides.length].querySelector('img'); p.loading = 'eager'; return p.decode().catch(() => {}); };
 const next = async () => {
 const i = (at + 1) % slides.length;
-await slides[i].querySelector('img').decode().catch(() => {});
+await load(i);
 if (on && !d.hidden && scrollY < innerHeight) show(i);
 clearTimeout(timer); if (on) timer = setTimeout(next, 7000);
 };
 const play = (v) => { on = v; clearTimeout(timer); if (v) timer = setTimeout(next, 7000); pause.classList.toggle('off', !v); pause.setAttribute('aria-label', words[+!v]); };
-dots.forEach((b, i) => b.addEventListener('click', () => { play(false); if (i !== at) smoothly(() => show(i, true)); }));
+dots.forEach((b, i) => b.addEventListener('click', () => { play(false); picked = i; load(i).then(() => { if (i === picked && i !== at) smoothly(() => show(i, true)); }); }));
 pause.addEventListener('click', () => play(!on));
+d.querySelector('.hero-nav').addEventListener('pointerover', () => slides.forEach((s, i) => load(i)), { once: true });
 d.querySelector('.hero-nav').hidden = false; if (d.prerendering) d.addEventListener('prerenderingchange', () => play(on), { once: true }); else play(on);
 }
 $$('.rail').forEach((r) => {
@@ -149,7 +179,7 @@ eye.unobserve(i); i.decode().catch(() => {}).then(() => i.classList.add('in'));
 }));
 $$('.main img').filter((i) => !i.closest('.hero, .noren, .rail, [data-in]') && i.getBoundingClientRect().top > innerHeight).forEach((i) => { i.classList.add('soon'); eye.observe(i); });
 }
-addEventListener('pageshow', (e) => { if (e.persisted) { clearTimeout(leave); shut(true); next = under; again(); requestAnimationFrame(() => reveal('leaving', 'other'));   /* a frame later: until then its clock stands where the page was left, and the motion would be over at once */ } });
+addEventListener('pageshow', (e) => { if (e.persisted) { is.add('wait'); is.remove('held'); clearTimeout(leave); shut(true); next = under; again(); soon('leaving', 'other');   /* a frame later: until then its clock stands where the page was left, and the motion would be over at once */ } });
 const noren = d.querySelector('.noren');
 if (noren && matchMedia('(hover: hover)').matches && motion.matches) {
 const pic = noren.querySelector('.r0'), up = $$('.cloth').map((a) => ({ a, t: 0, to: 0 }));   // t: 0 hanging, 1 lifted

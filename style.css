@@ -53,12 +53,10 @@ body { font: 400 16px/2 var(--mincho); color: var(--ink); background: #fff; word
 img { display: block; max-width: 100%; height: auto; }
 ul { list-style: none; }
 a { color: inherit; text-underline-offset: .3em; text-decoration-thickness: 1px; text-decoration-color: var(--grey); }
-a:hover { color: var(--an); text-decoration-color: currentColor; }
-:focus-visible { outline: 2px solid var(--an); outline-offset: 3px; }
-[tabindex="-1"]:focus { outline: 0; }
-[data-tone=light]:not(.scrolled) .masthead > :not(.drop) > :focus-visible, [data-tone=light]:not(.scrolled) .nav > ul > li > :focus-visible, [data-tone=light] .hero :focus-visible { outline-color: #fff; }
-.hero a:focus-visible { outline-offset: -8px; }
-.rail a:focus-visible { outline-offset: -2px; }
+a:is(:hover, :focus-visible) { color: var(--an); text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid transparent; text-decoration-thickness: 2px; }
+::selection { background: var(--an); color: #fff; }
+label:has(:is([type=radio], [type=checkbox]):focus-visible) { text-decoration: underline; }
 input, select, textarea { font-family: var(--field); }
 h1, h2, h3, legend { font-family: var(--mincho); font-weight: 400; line-height: 1.5; text-wrap: balance; }
 :lang(ja) :is(h1, h2) { letter-spacing: .06em; }
@@ -107,9 +105,9 @@ grid-template-columns: minmax(var(--gutter), 1fr) 128px minmax(0, 1032px) minmax
 }
 .masthead { --bar: var(--top); position: fixed; inset: 0 0 auto; z-index: 5; display: flex; align-items: center; gap: 12px; height: var(--bar); padding-inline: var(--gutter); }
 .scrolled .masthead { --bar: var(--head); }
-.scrolled .masthead, .masthead:has(.menu[open]:not(.shutting)), .masthead:not(.shut):has(li:hover > .drop, a:focus-visible + .drop, .drop :focus-visible) { background: #fff; }
+.scrolled .masthead, .masthead:has(.menu[open]:not(.shutting)), .masthead:not(.shut):has(li:is(:hover, .held):where(:not(.wait)) > .drop, a:focus-visible + .drop, .drop :focus-visible) { background: #fff; }
 .mark { display: flex; align-items: center; gap: 12px; margin-right: auto; text-decoration: none; }
-.mark:hover { color: inherit; }
+.mark:is(:hover, :focus-visible) { color: inherit; }
 .mark img { width: 42px; }
 .mark span img { width: 104px; }
 .nav { display: none; }
@@ -123,8 +121,8 @@ grid-template-columns: minmax(var(--gutter), 1fr) 128px minmax(0, 1032px) minmax
 @media (max-width: 1279.98px) { .cart b { position: absolute; top: 0; right: -2px; } }
 .menu summary { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -11px; }
 @media (max-width: 1023.98px) { .util { margin-right: -12px; } .util :is([hreflang], .find) { display: none; } }
-[data-tone=light]:not(.scrolled, .leaving, .loading) .masthead:not(:has(.menu[open]:not(.shutting)), :not(.shut):has(li:hover > .drop, a:focus-visible + .drop, .drop :focus-visible)) { color: #fff; }
-[data-tone=light]:not(.scrolled, .leaving, .loading) .masthead:not(:has(.menu[open]:not(.shutting)), :not(.shut):has(li:hover > .drop, a:focus-visible + .drop, .drop :focus-visible)) .mark img { filter: invert(1) brightness(2); }
+[data-tone=light]:not(.scrolled, .leaving, .loading) .masthead:not(:has(.menu[open]:not(.shutting)), :not(.shut):has(li:is(:hover, .held):where(:not(.wait)) > .drop, a:focus-visible + .drop, .drop :focus-visible)) { color: #fff; --line: #fff; }
+[data-tone=light]:not(.scrolled, .leaving, .loading) .masthead:not(:has(.menu[open]:not(.shutting)), :not(.shut):has(li:is(:hover, .held):where(:not(.wait)) > .drop, a:focus-visible + .drop, .drop :focus-visible)) .mark img { filter: invert(1) brightness(2); }
 .menu summary span { position: relative; width: 22px; height: 9px; }
 .menu summary span::before, .menu summary span::after { content: ""; position: absolute; inset: 0 0 auto; height: 1.5px; background: currentColor; }
 .menu summary span::after { inset: auto 0 0; }
@@ -150,15 +148,16 @@ html:has(.menu[open]) { overflow: hidden; }
 .nav > ul { display: flex; gap: clamp(12px, 3.4vw - 23px, 34px); height: 100%; }
 .nav > ul > li { display: flex; }
 .nav > ul > li > a { position: relative; display: flex; align-items: center; font: 16px/1 var(--mincho); letter-spacing: .04em; text-decoration: none; white-space: nowrap; }
-.nav a:hover { color: inherit; }
+.nav > ul > li > a:is(:hover, :focus-visible) { color: inherit; }
+.nav > ul > li > [aria-current]:focus-visible::after { height: 3px; }
 .nav > ul > li > a::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: currentColor; opacity: 0; }
-.nav > ul > li:is(:hover, :focus-within) > a::after, .nav > ul > li > [aria-current]::after { opacity: 1; }
+.nav > ul > li:is(:hover, .held, :has(:focus-visible)) > a::after, .nav > ul > li > [aria-current]::after { opacity: 1; }
 .nav > ul > li > a > svg { width: 10px; margin-left: 9px; fill: none; stroke: currentColor; stroke-width: 1.5; }
-.nav li:hover > a > svg { transform: rotate(180deg); }
+.nav li:is(:hover, .held):where(:not(.wait)) > a > svg { transform: rotate(180deg); }
 .util { gap: 20px; }
 .util svg { width: 20px; }
 .drop { position: absolute; inset: 100% 0 auto; padding-block: 36px 40px; color: var(--ink); background: #fff; border-block: 1px solid var(--rule); visibility: hidden; opacity: 0; }
-li:hover > .drop, a:focus-visible + .drop, .drop:has(:focus-visible) { visibility: visible; opacity: 1; }
+li:is(:hover, .held):where(:not(.wait)) > .drop, a:focus-visible + .drop, .drop:has(:focus-visible) { visibility: visible; opacity: 1; }
 .shut .drop.drop { visibility: hidden; opacity: 0; }
 .drop .wrap { display: grid; grid-template-columns: 1fr 220px; gap: 48px; }
 .mega { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px 24px; }
@@ -184,6 +183,7 @@ li:hover > .drop, a:focus-visible + .drop, .drop:has(:focus-visible) { visibilit
 .hero li:is(.on, .was) { display: block; }
 .hero li.on { z-index: 1; }
 .hero a { display: block; height: 100%; text-decoration: none; }
+.hero picture { display: contents; }
 .hero img { width: 100%; height: 100%; object-fit: cover; }
 .hero li span { position: absolute; right: var(--gutter); bottom: 40px; z-index: 1; font: 20px/1.4 var(--mincho); letter-spacing: .16em; }
 :lang(ja) .hero li span { writing-mode: vertical-rl; }
@@ -260,7 +260,7 @@ li:hover > .drop, a:focus-visible + .drop, .drop:has(:focus-visible) { visibilit
 .noren ul { display: block; margin-top: 12px; padding-right: 16px; font-size: 15px; line-height: 1.5; color: var(--grey); }
 .noren li { padding-block: 4px; }
 .noren li small { display: block; font-size: 14px; }
-.noren li a { color: var(--ink); }
+.noren li a:not(:hover, :focus-visible) { color: var(--ink); }
 }
 @media (min-width: 900px) and (max-width: 1199.98px) { .noren ul { padding-right: 8px; font-size: 14px; } }
 @media (max-width: 899.98px) { :lang(en) .under { display: block; padding: 0 0 12px; font: 14px/1.4 var(--mincho); text-align: center; white-space: nowrap; text-decoration: none; } }
@@ -326,6 +326,7 @@ li:hover > .drop, a:focus-visible + .drop, .drop:has(:focus-visible) { visibilit
 ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .3s; animation-timing-function: cubic-bezier(.25, .46, .45, .94); }
 ::view-transition-old(*), ::view-transition-new(*) { animation-name: none; mix-blend-mode: normal; }
 ::view-transition-new(root) { animation-name: in; }
+.tabs ul:not(.sub) [aria-current]:focus-visible { text-decoration: underline; }
 ::view-transition-group(pick) { overflow: clip; background: var(--an); }
 ::view-transition-old(pick) { display: none; }
 ::view-transition-new(pick) { height: 100%; object-fit: none; }
@@ -400,7 +401,6 @@ dt { color: var(--grey); }
 .found .btn { margin-top: 16px; }
 .set, .sets .one { display: none; }
 .sets .set { display: inline; }
-.map summary:hover { color: var(--an); }
 .shop .map summary { margin-top: 8px; padding: 8px 42px 8px 20px; border: 1px solid; text-decoration: none; }
 .shop .map summary::before, .shop .map summary::after { right: 18px; }
 .map iframe { display: block; width: 100%; height: 360px; border: 0; margin-top: 8px; }
@@ -436,7 +436,7 @@ dt { color: var(--grey); }
 .seal { margin-block: 32px; width: 180px; background: none; }
 .faq { margin-top: 40px; border-top: 1px solid var(--rule); }
 .faq details { border-bottom: 1px solid var(--rule); }
-.faq summary { position: relative; padding: 20px 48px 20px 0; }
+.faq summary { position: relative; padding: 20px 48px 20px 0; text-decoration: underline 1px transparent; text-underline-offset: .3em; }
 .faq h2 { font-size: 16px; line-height: 1.8; letter-spacing: 0; }
 .faq summary::before, .faq summary::after { content: ""; position: absolute; right: 8px; top: 50%; width: 15px; height: 1px; background: currentColor; }
 .faq summary::after { rotate: 90deg; }
@@ -628,6 +628,9 @@ details.sum summary { position: relative; padding-right: 32px; display: flex; fl
 .steps { display: flex; margin-bottom: 40px; list-style: none; counter-reset: step; font-size: 15px; line-height: 1.5; }
 .steps li { flex: 1; padding: 0 8px 10px 0; border-bottom: 1px solid var(--rule); color: var(--grey); counter-increment: step; }
 .steps li::before { content: counter(step); margin-right: .7em; }
+:is(.util a, .qty button, .qty input, .menu summary, .social a, .mark):focus-visible { box-shadow: inset 0 -2px; }
+.shops4 .card:focus-visible { box-shadow: 0 2px; }
+.top-link:focus-visible { background: var(--ink); color: #fff; }
 .steps [aria-current] { color: var(--ink); border-bottom: 2px solid var(--an); }
 .steps .past { border-color: var(--ink); }
 @media (max-width: 599.98px) { .online form .btn.primary { width: 100%; } .steps { font-size: 14px; } .steps li::before { display: block; } }
@@ -668,44 +671,52 @@ input::-webkit-search-cancel-button { appearance: none; }
 .social svg { width: 24px; fill: currentColor; }
 .copy { font-size: 14px; }
 @media (min-width: 1024px) { .footer .wrap { grid-template-columns: 3fr 4fr 4fr auto; gap: 40px var(--gap); } .foot-shops li:lang(ja) { grid-template-columns: minmax(10em, max-content) auto; } .copy { grid-column: 1 / -1; } }
+.cloth:focus-visible::after { content: ""; position: absolute; inset: auto 25% 12%; height: 2px; background: #fff; }
+.hero a:focus-visible span { text-decoration: underline 1px; text-underline-offset: .4em; }
+:is(.btn.primary, .add > button, .map summary, .greeting a, .strip a, .faq p a):focus-visible { text-decoration: underline 2px; text-underline-offset: .3em; }
+@media (hover: none) { :is(a, button, summary):focus-visible { text-decoration: underline 2px; } :is(.mark, .arrow, .hero-nav button, .qty button):focus-visible { opacity: .5; } }
 .card :is(h2, h3) span, .drop .mega > li > a, .drop a span, .news a span, .foot-shops a, .foot-links a span, .tabs a:not([aria-current]), .side a, .cloth + .under span, .noren li a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; }
 .foot-shops a { background-position: 0 calc(50% + .66em - .5px); }
 .tabs a:not([aria-current]) { background-position: 0 calc(50% + .66em + 3.5px); }
-.btn, .add > button { background: linear-gradient(var(--an), var(--an)) 0 0 / 0 100% no-repeat; }
+.btn, .add > button, .map summary { background: linear-gradient(var(--an), var(--an)) 0 0 / 0 100% no-repeat; }
 .add > button { background-image: linear-gradient(var(--ink), var(--ink)); background-color: var(--an); }
 @media (hover: hover) {
-.card:hover :is(h2, h3) span, .drop .mega > li > a:hover, .drop a:hover span, .news a:hover span, .foot-shops a:hover, .foot-links a:hover span, .tabs a:not([aria-current]):hover, .side a:hover, .under:hover span, .noren li a:hover { background-size: 100% 1px; }
-.btn:hover, .add > button:hover { background-size: 100% 100%; color: #fff; }
-.btn:hover { border-color: var(--an); }
-.btn.primary:not(:disabled, [data-off]):hover { border-color: var(--ink); }
-.lines h2 a:hover, button.text:hover { color: var(--an); text-decoration-color: currentColor; }
-.field :is(input, select, textarea):hover, .qty button:not(.text, :disabled):hover { border-color: var(--ink); }
-.mark:hover { opacity: .65; }
-.util :is(a, button):hover svg, .social a:hover svg { transform: scale(1.12); }
-.arrow:not(:disabled):hover svg { transform: translateX(4px); }
-.arrow[data-go="-1"]:not(:disabled):hover svg { transform: translateX(-4px); }
-.top-link:hover { border-color: var(--an); }
-.top-link:hover svg { transform: translateY(-3px); }
-.hero-nav button:hover::before { opacity: 1; height: 3px; }
-.hero-nav .pause:hover::before { height: 12px; transform: scale(1.2); }
-.opt:hover { color: var(--an); border-color: var(--an); }
-.faq summary:hover, .terms summary:hover, .menu a:hover { color: var(--an); }
+.card:is(:hover, :focus-visible, :has(:focus-visible)) :is(h2, h3) span, .drop .mega > li > a:is(:hover, :focus-visible), .drop a:is(:hover, :focus-visible) span, .news a:is(:hover, :focus-visible) span, .foot-shops a:is(:hover, :focus-visible), .foot-links a:is(:hover, :focus-visible) span, .tabs a:not([aria-current]):is(:hover, :focus-visible), .side a:is(:hover, :focus-visible), .under:is(:hover, :focus-visible) span, .noren li a:is(:hover, :focus-visible) { background-size: 100% 1px; }
+:is(.btn, .add > button, .map summary):is(:hover, :focus-visible) { background-size: 100% 100%; border-color: var(--an); color: #fff; }
+.btn.primary:not(:disabled, [data-off]):is(:hover, :focus-visible), .add > button:not(:disabled):is(:hover, :focus-visible) { border-color: var(--ink); }
+.lines h2 a:is(:hover, :focus-visible), button.text:is(:hover, :focus-visible) { color: var(--an); text-decoration-color: currentColor; }
+:is(.field, .add) :is(input, select, textarea):is(:hover, :focus-visible), .qty button:not(.text, :disabled):is(:hover, :focus-visible) { border-color: var(--ink); }
+.mark:is(:hover, :focus-visible) { opacity: .65; }
+.util a:is(:hover, :focus-visible) { color: var(--line, var(--an)); }
+.util :is(a, button):is(:hover, :focus-visible) svg, .social a:is(:hover, :focus-visible) svg { transform: scale(1.12); }
+.arrow:not(:disabled):is(:hover, :focus-visible) svg { transform: translateX(4px); }
+.arrow[data-go="-1"]:not(:disabled):is(:hover, :focus-visible) svg { transform: translateX(-4px); }
+.top-link:is(:hover, :focus-visible) { border-color: var(--an); }
+.top-link:is(:hover, :focus-visible) svg { transform: translateY(-3px); }
+.hero-nav button:is(:hover, :focus-visible)::before { opacity: 1; height: 3px; }
+.hero-nav .pause:is(:hover, :focus-visible)::before { height: 12px; transform: scale(1.2); }
+.opt:is(:hover, :focus-visible) { color: var(--an); border-color: var(--an); }
+.faq summary:is(:hover, :focus-visible), .terms summary:is(:hover, :focus-visible), .menu a:is(:hover, :focus-visible) { color: var(--an); }
+.faq summary:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
 }
 @media (prefers-reduced-motion: no-preference) {
 .main, .footer { transition: opacity .18s ease-out; }
 .top-link { transition: opacity var(--t), visibility var(--t), border-color var(--t); }
 .loading :is(.main, .footer) { opacity: 0; transition: none; }
-.loading .masthead, .loading .masthead *, .loading .masthead ::before, .loading .masthead ::after { transition: none; }
-.loading .nav > ul > li:not(:hover) > [aria-current]::after, .leaving .nav:is(:hover, :focus-within) > ul > li:not(:hover, :focus-within) > [aria-current]::after { opacity: 0; }
-.loading[data-at="1"] .nav > ul > li:nth-child(1) > a::after,
-.loading[data-at="2"] .nav > ul > li:nth-child(2) > a::after,
-.loading[data-at="3"] .nav > ul > li:nth-child(3) > a::after,
-.loading[data-at="4"] .nav > ul > li:nth-child(4) > a::after,
-.loading[data-at="5"] .nav > ul > li:nth-child(5) > a::after,
-.loading[data-at="6"] .nav > ul > li:nth-child(6) > a::after { opacity: 1; }
+.loading .masthead, .loading .masthead :not(.drop), .loading .masthead ::before, .loading .masthead ::after { transition: none; }
+:is(.loading, .leaving) .nav > ul > li > a::after { opacity: 0; }
+:is(.loading, .leaving)[data-at="1"] .nav > ul > li:nth-child(1) > a::after,
+:is(.loading, .leaving)[data-at="2"] .nav > ul > li:nth-child(2) > a::after,
+:is(.loading, .leaving)[data-at="3"] .nav > ul > li:nth-child(3) > a::after,
+:is(.loading, .leaving)[data-at="4"] .nav > ul > li:nth-child(4) > a::after,
+:is(.loading, .leaving)[data-at="5"] .nav > ul > li:nth-child(5) > a::after,
+:is(.loading, .leaving)[data-at="6"] .nav > ul > li:nth-child(6) > a::after { opacity: 1; }
 .menu.shutting nav { opacity: 0; }
 .menu summary span::before, .menu summary span::after { transition: top var(--t), bottom var(--t), transform var(--t); }
-.leaving :is(.main, .footer, .menu nav, .drop.drop, .top-link, .added) { opacity: 0; transition: opacity .12s ease-out; }
+.leaving :is(.main, .footer, .menu nav > *, .drop > *, .top-link, .added) { opacity: 0; transition: opacity .12s ease-out; }
+.leaving .menu nav { opacity: 1; }
+.leaving .drop { border-color: transparent; }
+.leaving .masthead:has(.menu[open]) { background: #fff; }
 .menu[open] nav { animation: in var(--t); transition: opacity var(--t); }
 .masthead { transition: height var(--t), background-color var(--t); }
 .nav, .util, .menu { transition: opacity var(--t), visibility var(--t); }
@@ -713,21 +724,21 @@ input::-webkit-search-cancel-button { appearance: none; }
 .mark img { transition: width var(--t), filter var(--t); }
 .util span { transition: max-width var(--t), margin var(--t), opacity var(--t); }
 .drop { transition: opacity var(--t), visibility var(--t); }
-.leaving .nav li:hover > a > svg, .leaving .util a:hover svg { transform: none; }
+.leaving .nav li > a > svg, .leaving .util a:hover svg { transform: none; }
 .leaving .util a:hover { color: inherit; }
 .leaving .mark:hover { opacity: 1; }
 .loading:not([data-at=x], [data-at='']) .bare .masthead :is(.nav, .util, .menu) { visibility: visible; opacity: 1; }
 .loading[data-at=x] .masthead :is(.nav, .util, .menu), .other .masthead :is(.nav, .util, .menu) { opacity: 0; }
 .nav svg, .nav > ul > li > a::after { transition: transform var(--t), opacity var(--t); }
 .leaving .masthead, .leaving .masthead *, .leaving .masthead ::before, .leaving .masthead ::after { transition-duration: .12s; }
-.hero li.on { animation: in 1.8s cubic-bezier(.4, 0, .3, 1); }
+.hero ul:has(.was) li.on { animation: in 1.8s cubic-bezier(.4, 0, .3, 1); }
 .hero li:is(.on, .was) img { animation: settle 9s cubic-bezier(.2, .5, .3, 1); }
 .loading .hero li.on, .loading .hero img { animation: none; }
 a, button, summary, .btn, .opt { transition: color .25s, background-color .25s, background-size .35s cubic-bezier(.25, .46, .45, .94), border-color .25s, opacity .25s, text-decoration-color .25s; }
 :is(.card, .drop a, .news a, .foot-links a, .under) span { transition: background-size .35s cubic-bezier(.25, .46, .45, .94); }
 .hero-nav button::before, .faq summary::after, .terms summary::after, :is(.map, .sum) summary::after, .arrow svg, .top-link svg, .util svg, .social svg { transition: transform .3s, rotate .3s, height .2s, opacity .2s; }
 .pic img { transition: transform .6s cubic-bezier(0, 0, 0, 1); }
-.card:hover .pic img { transform: scale(1.04); }
+.card:is(:hover, :focus-visible, :has(:focus-visible)) .pic img { transform: scale(1.04); }
 .soon { opacity: 0; }
 .soon.in { opacity: 1; transition: opacity 1s ease, transform .6s cubic-bezier(0, 0, 0, 1); }
 .rail ul { scroll-behavior: smooth; }
