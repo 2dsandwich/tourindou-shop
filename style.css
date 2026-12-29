@@ -47,7 +47,7 @@
 @media (min-width: 1024px) { :root { --gap: 32px; --section: 144px; --head: 72px; --top: 96px; } }
 *, ::before, ::after { box-sizing: border-box; }
 * { margin: 0; padding: 0; }
-html { scroll-padding-top: calc(var(--head) + 24px); -webkit-text-size-adjust: 100%; }
+html { -webkit-tap-highlight-color: transparent; scroll-padding-top: calc(var(--head) + 24px); -webkit-text-size-adjust: 100%; }
 body { font: 400 16px/2 var(--mincho); color: var(--ink); background: #fff; word-break: keep-all; overflow-wrap: anywhere; line-break: strict; }
 :lang(en) body, body:lang(en) { line-height: 1.7; }
 img { display: block; max-width: 100%; height: auto; }
